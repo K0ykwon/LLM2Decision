@@ -8,20 +8,30 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import numpy as np
-from decision import KEYS, ROOT, read_policy
-from panel import LANGS
+
+if __package__:
+    from .decision import KEYS, ROOT, read_policy
+    from .panel import LANGS
+else:
+    from decision import KEYS, ROOT, read_policy
+    from panel import LANGS
 
 
-def export(key, out, policy_dir):
-    from model import filemap
+def export(key, out, policy_dir, source_dir=None, provenance=None):
+    """Save a self-contained decision model and return its manifest."""
+    if __package__:
+        from .model import filemap
+    else:
+        from model import filemap
     from safetensors import safe_open
     from safetensors.torch import save_file
 
-    out = out.resolve()
+    out = Path(out).resolve()
+    policy_dir = Path(policy_dir)
     if out.exists():
         raise FileExistsError("Choose a new export directory")
-    src = ROOT / "raw" / key
-    policy, config = read_policy(key, policy_dir)
+    src = Path(source_dir) if source_dir is not None else ROOT / "raw" / key
+    policy, config = read_policy(key, policy_dir, src)
     depth = policy["selected"]
     with np.load(policy_dir / f"{key}_heads.npz", allow_pickle=False) as heads:
         w = heads["delta_w"][depth - 1 : depth]
@@ -53,9 +63,17 @@ def export(key, out, policy_dir):
             shutil.copyfile(ROOT / file, stage / file)
         if (ROOT.parent / "LICENSE").is_file():
             shutil.copyfile(ROOT.parent / "LICENSE", stage / "LICENSE")
+        elif __package__:
+            from importlib.metadata import distribution
+
+            license_text = distribution("llm2decision").read_text("licenses/LICENSE")
+            if license_text:
+                (stage / "LICENSE").write_text(license_text, encoding="utf-8")
         (stage / "refit").mkdir()
         shutil.copyfile(policy_dir / f"{key}.json", stage / "refit" / f"{key}.json")
         shutil.copyfile(src / "tokenizer.json", dst / "tokenizer.json")
+        config.pop("_name_or_path", None)
+        config.pop("name_or_path", None)
         config["retained_layers"] = depth
         config["architectures"] = ["DecisionModel"]
         (dst / "config.json").write_text(json.dumps(config, indent=2))
@@ -84,19 +102,22 @@ def export(key, out, policy_dir):
             del tensors
         index = dst / "model.safetensors.index.json"
         index.write_text(json.dumps({"weight_map": mapping}, indent=2))
-        source = json.loads((ROOT / "models.json").read_text())[key]
+        if provenance is None and source_dir is None:
+            source = json.loads((ROOT / "models.json").read_text())[key]
+            provenance = {"source": source["repo"], "revision": source["rev"]}
+        provenance = provenance or {}
         info = {
             "key": key,
             "depth": depth,
             "full_blocks": policy["blocks"],
             "params": total + w.size + b.size,
-            "source": source["repo"],
-            "revision": source["rev"],
+            "source": provenance.get("source", "local"),
+            "revision": provenance.get("revision"),
             "usage": f'python decision.py {key} --lang en "Is a giraffe a mammal?"',
         }
         (stage / "export.json").write_text(json.dumps(info, indent=2))
         stage.rename(out)
-    print(json.dumps(info))
+    return info
 
 
 if __name__ == "__main__":
@@ -105,4 +126,4 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--policy-dir", type=Path, default=ROOT / "refit")
     args = parser.parse_args()
-    export(args.key, args.out, args.policy_dir)
+    print(json.dumps(export(args.key, args.out, args.policy_dir)))

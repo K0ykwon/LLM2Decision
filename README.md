@@ -2,17 +2,55 @@
 
 [한국어](README.ko.md) · [Method](docs/method.md) · [Experiments](experiments/README.md) · [CPU runtime](runtime/README.md)
 
-**How many transformer blocks do you need to keep for a yes/no decision?** LLM2Decision uses multilingual calibration examples to choose one fixed depth per model. It then replaces the remaining blocks and vocabulary projection with a linear binary readout.
+**Give LLM2Decision a causal language model and get a smaller yes/no model.** It finds the decoder blocks, chooses a depth from multilingual representations and gradients, then saves the retained blocks with a linear decision head. The original model stays intact. Inference uses the exported checkpoint alone and generates no tokens.
 
-The selector uses NumPy. You can reproduce the six reference cuts and three task comparisons on a laptop without downloading model weights. The optional CPU runtime calibrates and exports Qwen2.5-Instruct models.
+## Convert a model
+
+Use Python 3.10 or later. Install from the repository root.
+
+```bash
+git clone https://github.com/K0ykwon/LLM2Decision.git
+cd LLM2Decision
+python -m pip install '.[convert]'
+```
+
+If you already have a Transformers causal LM and its tokenizer in memory, pass them directly.
+
+```python
+from llm2decision import convert, DecisionModel
+
+decision = convert(model, tokenizer, output_dir="compact")
+print(decision.depth, decision.total_layers, decision.num_parameters)
+print(decision("Is a whale a mammal?")["answer"])
+decision.close()
+
+# In another process, with the original checkpoint offline
+loaded = DecisionModel.from_pretrained("compact")
+print(loaded("서울은 대한민국의 수도인가요?", lang="ko"))
+```
+
+You can also pass a Hugging Face ID or local directory as the first argument and omit the tokenizer. Choose a fresh output directory. Without `output_dir`, the result owns a temporary export. Call `decision.save_pretrained("my-model")` to keep it.
+
+```bash
+llm2decision convert ./my-checkpoint --out compact
+llm2decision predict compact 'Is a whale a mammal?' --lang en --json
+```
+
+Automatic selection uses 96 bundled calibration questions in eight languages. It can abstain. When it does, the converter reports the reason and leaves the destination absent. To choose a depth yourself, pass `depth=k` or `--depth k`. This fits the readout directly on the first *k* blocks without gradient calculations and records `selection="manual"`.
+
+### Which models can I use?
+
+The converter discovers the block stack by structure. There is no model-name or parameter-count cutoff. For ambiguous stacks, set `block_path` relative to `model.base_model`, for example `"decoder.layers"`. Hub and directory inputs use safetensors and disable remote code. The decoder must be reloadable with `AutoModel` and its tokenizer must distinguish the native answer pairs. Automatic selection requires differentiable next-token logits and one pass through each block. See [conversion details and tested checkpoints](docs/conversion.md).
+
+## How many blocks are retained?
 
 ![Across eight languages, the 1.5B model selects block 20 of 28 at the end of a minimum-loss region. The 3B model selects block 25 of 36 at its start.](docs/depth.svg)
 
 The two lines show mean cosine similarity across language pairs. The shaded blocks minimize the trend loss. A dashed line marks the selected depth. The rule can choose either endpoint or an interior candidate.
 
-## Quick start
+## Replay the selector with NumPy
 
-From the project root, use Python 3.10 or newer.
+Run the six reference cuts and replay three downstream comparisons without downloading model weights.
 
 ```bash
 python -m pip install .
@@ -35,7 +73,7 @@ else:
 
 ## How the selector works
 
-1. At each block, measure cross-language agreement in positive–negative hidden-state contrasts and in gradients of the first-token answer margin. The reference panel contains 96 labeled questions in eight languages.
+1. At each block, measure cross-language agreement in positive–negative hidden-state contrasts and in gradients of the first distinct answer-token margin. The reference panel contains 96 labeled questions in eight languages.
 2. Count joint non-increases before each possible cut and joint increases after it. A step where the two signals disagree adds no penalty. Keep every minimum, even when minima are separated.
 3. Compare the extra loss of each candidate under 1,000 matched resamples of question groups and eight single-language omissions. Minimize the worse of the two averages. Break ties by endpoint frequency, then by shallower depth.
 
@@ -54,10 +92,6 @@ We fixed the cuts before scoring three new English tasks. Each task contributed 
 All three intervals include zero. These small samples do not establish accuracy improvements or equivalence. The 3B model scored 70.31% at block 26, one block beyond the selected depth. The 75% baseline outperformed the selected 1.5B and 3B depths on two earlier evaluation panels. On the new COPA subset the selected 0.5B model always predicted the negative label.
 
 [Replay the paired comparisons](experiments/README.md) or inspect [all 21 results](experiments/results.csv). The replay starts from measured calibration arrays and anonymized correctness scores. It does not rerun the original benchmarks.
-
-## Export a decision model
-
-The [optional runtime](runtime/README.md) supports Qwen2.5-Instruct 0.5B, 1.5B and 3B on Linux CPU with Python 3.12. It uses native-language demonstrations, fits a shared readout with a language-specific offset and saves only retained weights. Short binary questions are supported. The exported model cannot generate free-form answers.
 
 ## Development
 

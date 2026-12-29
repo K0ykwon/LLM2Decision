@@ -1,14 +1,19 @@
 """Layer-major extraction of final-position states and logit-margin gradients."""
 
 import resource
+import sys
 import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 import torch
-from model import Model
 from torch.nn import functional as F
+
+if __package__:
+    from .model import Model
+else:
+    from model import Model
 
 
 class Stream(Model):
@@ -124,14 +129,14 @@ class Batch:
         return self.z[self.ix, self.ends]
 
 
-def forward(key, rows, destination, workers=8, cap=550):
+def forward(key, rows, destination, workers=8, cap=550, source_dir=None):
     """Batch by prefix and suffix length, then differentiate the yes/no margin."""
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
     if len(rows) != 96 * 8:
         raise ValueError("Expected 96 questions in 8 languages")
     t = time.monotonic()
-    m = Stream(key)
+    m = Stream(key, source_dir=source_dir)
     L = m.L
     gpre = defaultdict(list)
     for i, row in enumerate(rows):
@@ -167,6 +172,7 @@ def forward(key, rows, destination, workers=8, cap=550):
         sum(b.z.numel() // m.D for b in batches),
         "MB",
         peak(),
+        file=sys.stderr,
         flush=True,
     )
     prefkv = []
@@ -200,7 +206,15 @@ def forward(key, rows, destination, workers=8, cap=550):
             prefkv.append(shared)
             list(pool.map(work, batches))
             m.ws[i] = None
-            print(key, "fwd", i + 1, round(time.monotonic() - t, 1), peak(), flush=True)
+            print(
+                key,
+                "fwd",
+                i + 1,
+                round(time.monotonic() - t, 1),
+                peak(),
+                file=sys.stderr,
+                flush=True,
+            )
         leaf = h[:, -1].contiguous().clone().requires_grad_()
         scores = m.emit(rows, leaf)
         g = torch.empty_like(h)
@@ -219,6 +233,7 @@ def forward(key, rows, destination, workers=8, cap=550):
                     peak(),
                     "max state drift",
                     err[-1],
+                    file=sys.stderr,
                     flush=True,
                 )
         shape = (96, 8, L + 1, m.D)

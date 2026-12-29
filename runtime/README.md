@@ -1,4 +1,6 @@
-# Qwen2.5 CPU runtime
+# Qwen2.5 reference CPU runtime
+
+For direct conversion of a model object, a Hub ID or a local path, see the [conversion guide](../docs/conversion.md). The commands below reproduce the original CPU experiments.
 
 Run the selector on a frozen Qwen2.5-Instruct checkpoint, then export a smaller binary decision model. This optional runtime uses Linux, Python 3.12, curl and CPU PyTorch. Install the core package from the repository root first.
 

@@ -6,9 +6,13 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from panel import LANGS
 from safetensors import safe_open
 from torch.nn import functional as F
+
+if __package__:
+    from .panel import LANGS
+else:
+    from panel import LANGS
 
 ROOT = Path(__file__).resolve().parent
 
@@ -30,8 +34,8 @@ def filemap(directory):
 class Model:
     """Shared configuration, rotary embeddings and decoder weights."""
 
-    def __init__(self, key, depth=None):
-        self.path = ROOT / "raw" / key
+    def __init__(self, key, depth=None, source_dir=None):
+        self.path = Path(source_dir) if source_dir is not None else ROOT / "raw" / key
         config = json.loads((self.path / "config.json").read_text())
         if (
             config["model_type"] != "qwen2"
@@ -98,8 +102,8 @@ class Model:
 class Runtime(Model):
     """Map only the selected blocks. Reuse a single FP32 scratch block."""
 
-    def __init__(self, key, depth, directory):
-        super().__init__(key, depth)
+    def __init__(self, key, depth, directory, source_dir=None):
+        super().__init__(key, depth, source_dir)
         self.E = self.read("model.embed_tokens.weight")
         self.blocks = [self.block(i, cast=False) for i in range(self.L)]
         self.params = self.E.numel() + sum(

@@ -15,14 +15,19 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
-    os.environ[name] = "1"
-os.environ.setdefault("MALLOC_ARENA_MAX", "3")
+if __name__ == "__main__":
+    for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+        os.environ[name] = "1"
+    os.environ.setdefault("MALLOC_ARENA_MAX", "3")
 
-import geometry
 import numpy as np
 
 import llm2decision as selector
+
+if __package__:
+    from . import geometry
+else:
+    import geometry
 
 ROOT = Path(__file__).resolve().parent
 SHAPES = {"q25": (24, 896), "q15": (28, 1536), "q30": (36, 2048)}
@@ -36,15 +41,27 @@ def fit_items():
     return [r for r in json.loads(source) if r["split"] == "fit"]
 
 
-def extract(key, items, work, jobs):
-    from engine import forward
-    from panel import tokenize_fit
+def extract(key, items, work, jobs, source_dir):
     from tokenizers import Tokenizer
 
-    tokenizer = Tokenizer.from_file(str(ROOT / "raw" / key / "tokenizer.json"))
+    if __package__:
+        from .engine import forward
+        from .panel import tokenize_fit
+    else:
+        from engine import forward
+        from panel import tokenize_fit
+
+    tokenizer = Tokenizer.from_file(str(source_dir / "tokenizer.json"))
     rows = tokenize_fit(tokenizer, items)
     path = work / f"{key}_fit.npz"
-    forward(key, rows, path, workers=jobs, cap=int(os.getenv("CAP", "550")))
+    forward(
+        key,
+        rows,
+        path,
+        workers=jobs,
+        cap=int(os.getenv("CAP", "550")),
+        source_dir=source_dir,
+    )
     return path
 
 
@@ -75,11 +92,41 @@ def mean_heads(source, items, key):
     return {"delta_w": w, "delta_b": bias}
 
 
+def calibrate(key, source_dir, out, jobs=4, cache=None):
+    """Estimate the decision depth and heads from a checkpoint or cached h and g."""
+    if key not in SHAPES:
+        raise ValueError("Unsupported Qwen2.5-Instruct model")
+    if jobs < 1:
+        raise ValueError("jobs must be positive")
+    out = Path(out).resolve()
+    cache = Path(cache) if cache is not None else None
+    calibration = out / "calibration" / f"{key}.npz"
+    policy_file = out / f"{key}.json"
+    head_file = out / f"{key}_heads.npz"
+    if cache and cache.resolve() in (calibration, policy_file, head_file):
+        raise ValueError("Use a separate output path to preserve the source cache")
+    items = fit_items()
+    with TemporaryDirectory(prefix="llm2decision-fit-") as tmp:
+        source = cache or extract(key, items, Path(tmp), jobs, Path(source_dir))
+        heads = mean_heads(source, items, key)
+        arrays = geometry.rebuild(source)
+    calibration.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(calibration, **arrays)
+    policy = selector.select_npz(calibration)
+    policy["calibration_sha256"] = hashlib.sha256(calibration.read_bytes()).hexdigest()
+    np.savez_compressed(head_file, **heads)
+    policy_file.write_text(
+        json.dumps(policy, indent=2, allow_nan=False) + "\n", encoding="utf8"
+    )
+    return policy
+
+
 def main():
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("key", choices=SHAPES)
+    parser.add_argument("--source", type=Path, help="Local checkpoint directory")
     parser.add_argument(
         "--cache", type=Path, help="Existing fit-only NPZ with raw h and g arrays"
     )
@@ -94,23 +141,8 @@ def main():
     key, out = args.key, args.out.resolve()
     if args.jobs < 1:
         parser.error("--jobs must be positive")
-    calibration = out / "calibration" / f"{key}.npz"
-    policy_file = out / f"{key}.json"
-    head_file = out / f"{key}_heads.npz"
-    if args.cache and args.cache.resolve() in (calibration, policy_file, head_file):
-        parser.error("Use a separate output path to preserve the source cache")
-    items = fit_items()
-    with TemporaryDirectory(prefix="llm2decision-fit-") as tmp:
-        source = args.cache or extract(key, items, Path(tmp), args.jobs)
-        heads = mean_heads(source, items, key)
-        arrays = geometry.rebuild(source)
-    calibration.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(calibration, **arrays)
-    policy = selector.select_npz(calibration)
-    policy["calibration_sha256"] = hashlib.sha256(calibration.read_bytes()).hexdigest()
-    np.savez_compressed(head_file, **heads)
-    policy_file.write_text(
-        json.dumps(policy, indent=2, allow_nan=False) + "\n", encoding="utf8"
+    policy = calibrate(
+        key, args.source or ROOT / "raw" / key, out, jobs=args.jobs, cache=args.cache
     )
     print(
         key,
@@ -120,7 +152,12 @@ def main():
         "depth",
         policy["selected"],
     )
-    print(policy_file, head_file, calibration, sep="\n")
+    print(
+        out / f"{key}.json",
+        out / f"{key}_heads.npz",
+        out / "calibration" / f"{key}.npz",
+        sep="\n",
+    )
 
 
 if __name__ == "__main__":

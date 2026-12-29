@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "llm2decision"
-version = "0.1.0"
-description = "Select transformer depth from multilingual contrast and gradient similarities."
+version = "0.2.0"
+description = "Convert a causal language model to a truncated binary decision model using multilingual layer selection."
 readme = "README.md"
 authors = [{name = "K0ykwon"}]
 license = "MIT"
@@ -19,6 +19,9 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 
+[project.optional-dependencies]
+convert = ["torch>=2.5", "safetensors>=0.4", "transformers>=4.51,<6", "sentencepiece>=0.2"]
+
 [project.scripts]
 llm2decision = "llm2decision.cli:main"
 
@@ -26,8 +29,10 @@ llm2decision = "llm2decision.cli:main"
 Repository = "https://github.com/K0ykwon/LLM2Decision"
 Issues = "https://github.com/K0ykwon/LLM2Decision/issues"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+packages = ["llm2decision", "llm2decision._runtime"]
+package-dir = {llm2decision = "src/llm2decision", "llm2decision._runtime" = "runtime"}
 
 [tool.setuptools.package-data]
 llm2decision = ["py.typed"]
+"llm2decision._runtime" = ["panel.json", "models.json", "requirements.txt"]

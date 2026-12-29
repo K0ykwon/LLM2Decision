@@ -5,13 +5,16 @@ import json
 import math
 from pathlib import Path
 
-from panel import DEMO, LANGS, prepare
+if __package__:
+    from .panel import DEMO, LANGS, prepare
+else:
+    from panel import DEMO, LANGS, prepare
 
 ROOT = Path(__file__).resolve().parent
 KEYS = ("q25", "q15", "q30")
 
 
-def read_policy(key, directory):
+def read_policy(key, directory, source_dir=None):
     if key not in KEYS:
         raise ValueError("Unsupported Qwen2.5-Instruct model")
     policy = json.loads((directory / f"{key}.json").read_text())
@@ -24,7 +27,8 @@ def read_policy(key, directory):
         or not 0 < depth < policy["blocks"]
     ):
         raise ValueError("Invalid retention depth")
-    config = json.loads((ROOT / "raw" / key / "config.json").read_text())
+    src = Path(source_dir) if source_dir is not None else ROOT / "raw" / key
+    config = json.loads((src / "config.json").read_text())
     if config["num_hidden_layers"] != policy["blocks"]:
         raise ValueError("Backbone does not match policy")
     return policy, config
@@ -33,14 +37,19 @@ def read_policy(key, directory):
 class DecisionModel:
     """Reuse a model for multiple questions. Process one request at a time."""
 
-    def __init__(self, key, directory=None):
-        from model import Runtime
+    def __init__(self, key, directory=None, source_dir=None):
         from tokenizers import Tokenizer
 
+        if __package__:
+            from .model import Runtime
+        else:
+            from model import Runtime
+
         directory = Path(directory or ROOT / "refit")
-        policy, _ = read_policy(key, directory)
-        self.tokenizer = Tokenizer.from_file(str(ROOT / "raw" / key / "tokenizer.json"))
-        self.runtime = Runtime(key, policy["selected"], directory)
+        src = Path(source_dir) if source_dir is not None else ROOT / "raw" / key
+        policy, _ = read_policy(key, directory, src)
+        self.tokenizer = Tokenizer.from_file(str(src / "tokenizer.json"))
+        self.runtime = Runtime(key, policy["selected"], directory, src)
         self.key = key
 
     def predict(self, question, lang="en"):

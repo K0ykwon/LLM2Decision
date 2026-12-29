@@ -7,8 +7,10 @@ For each layer, the selector receives two measures of cross-language agreement. 
 The bundled panel uses 96 calibration questions grouped into 36 balanced contrast sets across number comparisons, capitals and animal classification. Every question has eight translations. Each language has four demonstrations and its own affirmative and negative labels. The final prompt position after block $l$ is $h_l$. The embedding output is excluded.
 
 1. Within each contrast set, subtract the mean negative state from the mean positive state. Stack the 36 differences into one matrix per language. Compute the cosine similarity of the flattened matrices for each pair of languages. Average the 28 values to obtain $D_l$.
-2. Take the gradient of the affirmative minus negative **first-token logit** with respect to $h_l$. Average within contrast sets, then across sets. Compute the pairwise cosine similarities of these mean gradients and average them to obtain $g_l$.
+2. Take the gradient of the affirmative minus negative **first distinct token logit** with respect to $h_l$. Average within contrast sets, then across sets. Compute the pairwise cosine similarities of these mean gradients and average them to obtain $g_l$.
 3. Draw 12 contrast sets with replacement within each topic, using identical draws for both signals, all layers and all translations. The released runs used 1,000 draws. Separately, omit each language once and recompute the two means from the remaining language pairs.
+
+For the Transformers converter, tokenize both native answers with the complete prompt. Keep their common token prefix as context, then compare the first different IDs. This handles tokenizers that encode the same space or byte at the start of both alternatives. The pinned Qwen reference prompts already differ at the first answer token. The same context is used to extract the state during prediction.
 
 Labels from the calibration panel determine the contrasts and the readout. The depth rule never sees downstream questions, target labels, predictions or accuracy.
 
