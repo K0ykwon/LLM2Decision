@@ -8,9 +8,19 @@
 
 On 288 held-out English questions, the three Qwen2.5-Instruct sizes averaged 80.79% with automatic cuts, 80.21% with the one-token LM and 80.56% with a 75% cut. Automatic cuts saved another 1–3 blocks. The accuracy difference versus 75% was +0.23 points (95% interval −1.62 to +2.08). GPT-2, Pythia and SmolLM2 remained near chance.
 
+On a shared four-thread CPU run, the three Qwen cuts beat the one-token LM on 26 of 27 timed requests. The ratio of median latencies was 1.62–1.69× when rotating execution order. Isolated process peak RSS fell 34–40%. Each model had just nine timed prompts. See [both timing runs and their limitations](experiments/transfer/BENCHMARK.md).
+
 ## Convert a model
 
 Use Python 3.10 or later. The distribution name is `llm2decision-depth`. Another project uses the same Python import name on PyPI, so use a fresh virtual environment.
+
+Install the wheel from [v0.3.0](https://github.com/K0ykwon/LLM2Decision/releases/tag/v0.3.0) in a fresh environment.
+
+```bash
+python -m pip install "llm2decision-depth[convert] @ https://github.com/K0ykwon/LLM2Decision/releases/download/v0.3.0/llm2decision_depth-0.3.0-py3-none-any.whl"
+```
+
+For the experiment scripts or development, install from the repository.
 
 ```bash
 git clone https://github.com/K0ykwon/LLM2Decision.git
@@ -125,6 +135,7 @@ All three intervals include zero. These small samples do not establish accuracy 
 python -m pip install -e .
 python -m unittest discover -s tests -v
 python experiments/replay.py
+OPENBLAS_NUM_THREADS=1 python experiments/transfer/replay.py --verify
 python examples/plot_depth.py
 ```
 

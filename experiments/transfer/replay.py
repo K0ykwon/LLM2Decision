@@ -105,6 +105,44 @@ def perf(folder):
     return rows
 
 
+def rotation(folder):
+    """Replay the supplementary order-balanced timings, independent of RSS."""
+    report = []
+    order = ("lm", "auto", "ratio")
+    for key in MODELS:
+        record = json.loads((folder / f"{key}.json").read_text())
+        assert record["key"] == key and record["threads"] == 4
+        expected = [
+            (r + 96 * t, order[(j + r + t) % 3])
+            for r in range(3)
+            for t in range(3)
+            for j in range(3)
+        ]
+        samples = record["samples"]
+        assert [(x["index"], x["arm"]) for x in samples] == expected
+        times = {
+            a: np.asarray([x["ms"] for x in samples if x["arm"] == a]) for a in order
+        }
+        for arm, t in times.items():
+            assert len(t) == 9 and np.isfinite(t).all() and np.all(t > 0)
+            assert np.isclose(np.median(t), record["p50_ms"][arm])
+            report.append(
+                {
+                    "key": key,
+                    "arm": arm,
+                    "depth": cuts(key)[arm],
+                    "p50_ms": np.median(t),
+                    "p95_ms": np.percentile(t, 95),
+                    "qps": 1000 / np.mean(t),
+                    "speedup": np.median(times["lm"]) / np.median(t),
+                    "paired_median_ratio": np.median(times["lm"] / t),
+                    "faster_count": int((t < times["lm"]).sum()),
+                    "agree": sum(s["agree"] for s in samples if s["arm"] == arm),
+                }
+            )
+    return report
+
+
 def save(f, rows):
     with f.open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
@@ -135,12 +173,20 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--scores", type=Path, default=ROOT / "scores")
     p.add_argument("--timings", type=Path, default=ROOT / "timings")
+    p.add_argument("--rotated", type=Path, help="Optional order-balanced timings")
     p.add_argument("--out", type=Path)
     p.add_argument("--accuracy-only", action="store_true", help="Skip timings")
     p.add_argument("--verify", action="store_true", help="Check the committed tables")
     args = p.parse_args()
     summary = summarize(args.scores)
     speed = [] if args.accuracy_only else perf(args.timings)
+    rotated = []
+    if not args.accuracy_only:
+        folder = args.rotated or (
+            ROOT / "rotated" if args.timings == ROOT / "timings" else None
+        )
+        if folder is not None:
+            rotated = rotation(folder)
     print("Accuracy (%)")
     print("model", *[r["arm"] for r in summary if r["model"] == "macro"])
     for k in [*MODELS, "qwen_macro", "macro"]:
@@ -169,8 +215,12 @@ if __name__ == "__main__":
         verify(ROOT / "accuracy.csv", summary)
         if speed:
             verify(ROOT / "resources.csv", speed)
+        if rotated:
+            verify(ROOT / "rotated.csv", rotated)
     if args.out:
         args.out.mkdir(exist_ok=True, parents=True)
         save(args.out / "accuracy.csv", summary)
         if speed:
             save(args.out / "resources.csv", speed)
+        if rotated:
+            save(args.out / "rotated.csv", rotated)

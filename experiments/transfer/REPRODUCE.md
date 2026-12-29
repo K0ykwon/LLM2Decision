@@ -2,7 +2,7 @@
 
 Run these blocks in order in one Bash shell from the repository root. Use Linux with Python 3.12, `curl`, `sha256sum` and a readable `/proc/self/io`. The checkpoints alone need about 11.4 GB. Choose a disk with extra room for dependencies, data and temporary arrays. Keep the [protocol](PROTOCOL.md) and the frozen depths in [panel.py](panel.py) unchanged when comparing results.
 
-For a quick offline check with NumPy installed, run `OPENBLAS_NUM_THREADS=1 python experiments/transfer/replay.py --accuracy-only --verify`. This rebuilds the accuracy table from the published per-item scores. Use the steps below for fresh inference and timing.
+For a quick offline check with NumPy installed, run `OPENBLAS_NUM_THREADS=1 python experiments/transfer/replay.py --verify`. This rebuilds the accuracy and resource tables from the published per-item scores and timing samples. Use the steps below for fresh inference and timing.
 
 ## Set up an isolated run
 
@@ -95,7 +95,56 @@ for key in pythia q25 gpt2 smol q15 q30; do
       "$W/rows.json" "$W/scores/$key.csv" "$W/timings/$key-$arm.json" --threads 4
   done
 done
-python "$T/replay.py" --scores "$W/scores" --timings "$W/timings" --out "$W/report"
+mkdir -p "$W/rotated"
+for key in q30 q15 q25 gpt2 pythia smol; do
+  python "$T/rotate.py" "$key" "$W/raw/$key" "$W/heads/$key.npz" \
+    "$W/rows.json" "$W/scores/$key.csv" "$W/rotated/$key.json"
+done
+python "$T/replay.py" --scores "$W/scores" --timings "$W/timings" \
+  --rotated "$W/rotated" --out "$W/report"
 ```
 
-Read `$W/report/accuracy.csv` for task scores and paired intervals, and `$W/report/resources.csv` for latency, serial throughput, process peak RSS and tensor bytes. Check `agree` against nine and inspect `read_bytes` for storage I/O during timed calls. Tensor bytes exclude packaging overhead. Timings and near-zero decisions can vary across machines and numerical kernels.
+Read `$W/report/accuracy.csv` for task scores and paired intervals, and `$W/report/resources.csv` for latency, serial throughput, process peak RSS and tensor bytes. Check `agree` against nine and inspect `read_bytes` for storage I/O during timed calls. The separate order-balanced run holds all three configurations in a shared process and rotates their order within each task. It is used for timing only. See `$W/report/rotated.csv`. Tensor bytes exclude packaging overhead. Timings and near-zero decisions can vary across machines and numerical kernels.
+
+## Measure standalone exports
+
+Keep space for one additional checkpoint at a time. The Qwen example uses a regenerated policy and heads stored above. It will fail the depth check if a new calibration picked a different depth. The Transformers examples use the public converter. The original measurement used the existing automatic Transformers exports and freshly serialized Qwen prefixes with the archived policies. Tokenizer versions, auxiliary files and model cards can affect the exact byte counts.
+
+```bash
+mkdir -p "$W/exports"
+for key in pythia gpt2 smol q25 q15 q30; do
+  python - "$key" <<'PY'
+import os, shutil, subprocess, sys, tempfile
+from pathlib import Path
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from llm2decision import convert
+from llm2decision._runtime.export import export
+import torch
+
+key = sys.argv[1]
+w = Path(os.environ["W"])
+src = w / "raw" / key
+with tempfile.TemporaryDirectory(dir=w) as tmp:
+    compact = Path(tmp) / "compact"
+    if key.startswith("q"):
+        shutil.copyfile(w / "heads" / (key+".npz"), Path(tmp) / (key+"_heads.npz"))
+        shutil.copyfile(w / "heads" / (key+".json"), Path(tmp) / (key+".json"))
+        export(key, compact, Path(tmp), source_dir=src)
+    else:
+        dtype = torch.float32 if key == "pythia" else "auto"
+        model = AutoModelForCausalLM.from_pretrained(
+            src, local_files_only=True, torch_dtype=dtype, use_safetensors=True
+        )
+        tok = AutoTokenizer.from_pretrained(src, local_files_only=True)
+        with convert(model, tok, output_dir=compact):
+            pass
+        del model, tok
+    subprocess.run([
+        sys.executable, "experiments/transfer/check_export.py",
+        key, compact, w/"rows.json", w/"scores"/(key+".csv"), w/"exports"/(key+".json")
+    ], check=True)
+PY
+done
+```
+
+The export check counts logical file bytes, excluding Python bytecode caches. It reopens the saved model and tests the first item of each task. Only the measurement JSON survives this temporary run. To keep the models, specify a persistent output directory in the [conversion example](../../README.md).

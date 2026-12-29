@@ -1,0 +1,174 @@
+{
+  "key": "pythia",
+  "threads": 4,
+  "read_bytes": 0,
+  "p50_ms": {
+    "lm": 40.15393,
+    "auto": 35.0352,
+    "ratio": 31.896517
+  },
+  "samples": [
+    {
+      "arm": "lm",
+      "index": 0,
+      "ms": 92.169014,
+      "agree": true
+    },
+    {
+      "arm": "auto",
+      "index": 0,
+      "ms": 35.0352,
+      "agree": true
+    },
+    {
+      "arm": "ratio",
+      "index": 0,
+      "ms": 35.913222,
+      "agree": true
+    },
+    {
+      "arm": "auto",
+      "index": 96,
+      "ms": 30.894573,
+      "agree": true
+    },
+    {
+      "arm": "ratio",
+      "index": 96,
+      "ms": 29.921395,
+      "agree": true
+    },
+    {
+      "arm": "lm",
+      "index": 96,
+      "ms": 47.965843,
+      "agree": true
+    },
+    {
+      "arm": "ratio",
+      "index": 192,
+      "ms": 33.647705,
+      "agree": true
+    },
+    {
+      "arm": "lm",
+      "index": 192,
+      "ms": 36.587496,
+      "agree": true
+    },
+    {
+      "arm": "auto",
+      "index": 192,
+      "ms": 30.598863,
+      "agree": true
+    },
+    {
+      "arm": "auto",
+      "index": 1,
+      "ms": 36.725713,
+      "agree": true
+    },
+    {
+      "arm": "ratio",
+      "index": 1,
+      "ms": 31.415606,
+      "agree": true
+    },
+    {
+      "arm": "lm",
+      "index": 1,
+      "ms": 48.063957,
+      "agree": true
+    },
+    {
+      "arm": "ratio",
+      "index": 97,
+      "ms": 31.896517,
+      "agree": true
+    },
+    {
+      "arm": "lm",
+      "index": 97,
+      "ms": 40.15393,
+      "agree": true
+    },
+    {
+      "arm": "auto",
+      "index": 97,
+      "ms": 30.678055,
+      "agree": true
+    },
+    {
+      "arm": "lm",
+      "index": 193,
+      "ms": 34.727259,
+      "agree": true
+    },
+    {
+      "arm": "auto",
+      "index": 193,
+      "ms": 31.534108,
+      "agree": true
+    },
+    {
+      "arm": "ratio",
+      "index": 193,
+      "ms": 26.977754,
+      "agree": true
+    },
+    {
+      "arm": "ratio",
+      "index": 2,
+      "ms": 38.118166,
+      "agree": true
+    },
+    {
+      "arm": "lm",
+      "index": 2,
+      "ms": 50.220005,
+      "agree": true
+    },
+    {
+      "arm": "auto",
+      "index": 2,
+      "ms": 35.841672,
+      "agree": true
+    },
+    {
+      "arm": "lm",
+      "index": 98,
+      "ms": 38.787534,
+      "agree": true
+    },
+    {
+      "arm": "auto",
+      "index": 98,
+      "ms": 39.49406,
+      "agree": true
+    },
+    {
+      "arm": "ratio",
+      "index": 98,
+      "ms": 35.156911,
+      "agree": true
+    },
+    {
+      "arm": "auto",
+      "index": 194,
+      "ms": 37.047405,
+      "agree": true
+    },
+    {
+      "arm": "ratio",
+      "index": 194,
+      "ms": 31.873293,
+      "agree": true
+    },
+    {
+      "arm": "lm",
+      "index": 194,
+      "ms": 39.762489,
+      "agree": true
+    }
+  ]
+}

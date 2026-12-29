@@ -8,9 +8,19 @@
 
 새 영어 문항 288개에서 Qwen2.5-Instruct 세 크기의 평균 정확도는 자동 선택 80.79%, 원본 한 토큰 80.21%, 75% 고정 80.56%였다. 자동 선택은 75% 고정보다 1~3개 층을 더 줄였다. 두 방법의 정확도 차이는 +0.23%p로 95% 구간에 0이 포함된다(−1.62~+2.08%p). GPT-2, Pythia와 SmolLM2는 변환 후에도 우연 수준에 머물렀다.
 
+CPU 4스레드에서 실행 순서를 바꿔 가며 측정했을 때 Qwen 세 모델은 총 27건 중 26건에서 원본보다 빨랐다. 중앙값 기준 속도는 1.62~1.69배였고 별도 프로세스로 측정한 최대 상주 메모리는 34~40% 줄었다. 모델당 시간 측정은 9건이므로 [두 차례의 측정값과 한계](experiments/transfer/BENCHMARK.md)를 함께 확인하는 것이 좋다.
+
 ## 모델 변환
 
 Python 3.10 이상에서 설치한다. 배포 패키지 이름은 `llm2decision-depth`다. PyPI에 같은 모듈 이름을 쓰는 별도 프로젝트가 있으므로 새 가상환경을 권장한다.
+
+공개된 [v0.3.0](https://github.com/K0ykwon/LLM2Decision/releases/tag/v0.3.0) 패키지를 바로 설치할 수 있다.
+
+```bash
+python -m pip install "llm2decision-depth[convert] @ https://github.com/K0ykwon/LLM2Decision/releases/download/v0.3.0/llm2decision_depth-0.3.0-py3-none-any.whl"
+```
+
+실험을 재현하거나 코드를 수정하려면 저장소에서 설치한다.
 
 ```bash
 git clone https://github.com/K0ykwon/LLM2Decision.git

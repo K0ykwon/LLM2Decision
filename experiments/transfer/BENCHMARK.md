@@ -8,6 +8,23 @@ Peak RSS includes imports, model loading, touched weight pages, temporary buffer
 
 The three Pythia runs at depth five are identical configurations. Their medians span 81.0–103.6 ms. Interpret small speed differences cautiously. See [all samples](timings/), the [machine-readable summary](resources.csv) and the [accuracy study](README.md).
 
+## Timing with alternating execution order
+
+During the first run the 20-block Qwen 1.5B was slower than the 21-block and 23-block cuts. To test sensitivity to run order we added a second timing pass after inspecting these results. It uses the same nine timed questions and thread count. For every question all three configurations run consecutively. Each runs first, second and third once per task. They share a process, with three warmup calls per configuration. Memory measurements come from the original isolated runs. These two passes have separate tables.
+
+Speedup divides the one-token LM median by the automatic cut median. Paired speedup takes the median of the nine individual ratios. The last column counts prompts where the automatic model finished faster than the LM. Cache state, scheduling and virtualization still affect these measurements.
+
+| Backbone | LM ms | Auto ms | 75% ms | Speedup | Paired speedup | Auto faster |
+|---|---:|---:|---:|---:|---:|---:|
+| Qwen2.5 0.5B | 887.0 | 528.7 | 610.7 | 1.68× | 1.46× | 8/9 |
+| Qwen2.5 1.5B | 3,982.8 | 2,361.4 | 2,708.5 | 1.69× | 1.56× | 9/9 |
+| Qwen2.5 3B | 7,434.9 | 4,586.5 | 5,468.6 | 1.62× | 1.45× | 9/9 |
+| Pythia 70M | 40.2 | 35.0 | 31.9 | 1.15× | 1.31× | 8/9 |
+| GPT-2 | 259.9 | 80.3 | 162.6 | 3.24× | 2.77× | 9/9 |
+| SmolLM2 135M | 587.9 | 216.1 | 426.3 | 2.72× | 2.73× | 9/9 |
+
+All figures in milliseconds are medians. 162/162 predictions agreed with the batch evaluation. No storage reads were recorded during the six timed runs. See [samples and execution order](rotated/) and [p95, QPS and paired comparisons](rotated.csv).
+
 ## Qwen2.5 0.5B
 
 | Method | Depth | Accuracy (%) | Median ms | p95 ms | QPS | Peak RSS MiB | Parameters (M) | Tensors MiB | Read MiB | Agree |
