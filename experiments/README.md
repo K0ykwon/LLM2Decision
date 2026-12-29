@@ -1,5 +1,7 @@
 # Replaying the depth study
 
+See the [six-backbone transfer study](transfer/) for the newer BoolQ, AG News and CommonsenseQA evaluation. The commands below reproduce the earlier Qwen comparisons.
+
 Run these commands from the repository root. Once installed, the replay works offline on CPU. It uses saved calibration measurements and paired prediction scores. It does not run inference or download weights.
 
 ```sh

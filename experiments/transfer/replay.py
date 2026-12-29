@@ -48,10 +48,14 @@ def summarize(root):
         strata = tags
         full.append(np.column_stack(list(arms.values())))
         names = list(arms)
-    full.append(np.mean(full, axis=0))
+    # Resample questions jointly. The Qwen-only breakdown is exploratory.
+    qwen = np.mean(
+        [a for key, a in zip(MODELS, full, strict=True) if key.startswith("q")], axis=0
+    )
+    full.extend([qwen, np.mean(full, axis=0)])
     weights = draws(strata)
     report = []
-    for key, a in zip([*MODELS, "macro"], full, strict=True):
+    for key, a in zip([*MODELS, "qwen_macro", "macro"], full, strict=True):
         delta = a[:, names.index("auto"), None] - a
         ci = np.quantile(weights @ delta, [0.025, 0.975], axis=0)
         for j, n in enumerate(names):
@@ -59,7 +63,7 @@ def summarize(root):
                 dict(
                     model=key,
                     arm=n,
-                    depth=cuts(key).get(n, "") if key != "macro" else "",
+                    depth=cuts(key).get(n, "") if key in MODELS else "",
                     accuracy=a[:, j].mean(),
                     **{
                         task: a[[t == task for t, _ in strata], j].mean()
@@ -111,17 +115,35 @@ def save(f, rows):
             )
 
 
+def verify(path, rows):
+    with path.open() as f:
+        stored = list(csv.DictReader(f))
+    for i, (ref, row) in enumerate(zip(stored, rows, strict=True), start=2):
+        if ref.keys() != row.keys():
+            raise ValueError(f"Column mismatch in {path}")
+        for name, value in row.items():
+            ok = (
+                np.isclose(float(ref[name]), value, rtol=0, atol=1e-7)
+                if isinstance(value, (float, np.floating))
+                else ref[name] == str(value)
+            )
+            if not ok:
+                raise ValueError(f"{path}:{i} {name} expected {ref[name]}, got {value}")
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--scores", type=Path, default=ROOT / "scores")
     p.add_argument("--timings", type=Path, default=ROOT / "timings")
     p.add_argument("--out", type=Path)
+    p.add_argument("--accuracy-only", action="store_true", help="Skip timings")
+    p.add_argument("--verify", action="store_true", help="Check the committed tables")
     args = p.parse_args()
     summary = summarize(args.scores)
-    speed = perf(args.timings)
+    speed = [] if args.accuracy_only else perf(args.timings)
     print("Accuracy (%)")
     print("model", *[r["arm"] for r in summary if r["model"] == "macro"])
-    for k in [*MODELS, "macro"]:
+    for k in [*MODELS, "qwen_macro", "macro"]:
         print(k, *[round(100 * r["accuracy"], 2) for r in summary if r["model"] == k])
     print("Automatic minus controls, macro pp and paired 95% intervals")
     for r in summary:
@@ -130,9 +152,10 @@ if __name__ == "__main__":
                 r["arm"],
                 *[round(100 * r[c], 2) for c in ("auto_minus_arm", "low", "high")],
             )
-    print(
-        "Selected depth, median speedup, peak RSS reduction (%), model tensor reduction (%)"
-    )
+    if speed:
+        print(
+            "Selected depth, median speedup, peak RSS reduction (%), model tensor reduction (%)"
+        )
     for row in speed:
         if row["arm"] == "auto":
             print(
@@ -142,7 +165,12 @@ if __name__ == "__main__":
                 round(100 * row["rss_saved"], 1),
                 round(100 * row["payload_saved"], 1),
             )
+    if args.verify:
+        verify(ROOT / "accuracy.csv", summary)
+        if speed:
+            verify(ROOT / "resources.csv", speed)
     if args.out:
         args.out.mkdir(exist_ok=True, parents=True)
         save(args.out / "accuracy.csv", summary)
-        save(args.out / "resources.csv", speed)
+        if speed:
+            save(args.out / "resources.csv", speed)

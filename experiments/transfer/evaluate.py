@@ -12,14 +12,15 @@ from panel import MODELS, load_rows
 
 
 @torch.inference_mode()
-def qwen(key, source, texts, workers):
+def qwen(key, source, texts, workers, lang="en"):
+    start_time = time.monotonic()
     from llm2decision._runtime.engine import Batch, Stream, advance
     from llm2decision._runtime.panel import prepare
     from tokenizers import Tokenizer
 
     torch.set_num_threads(1)
     tok = Tokenizer.from_file(str(source / "tokenizer.json"))
-    pre, sufs, pair = prepare(tok, texts, "en")
+    pre, sufs, pair = prepare(tok, texts, lang)
     rows = [{"choice": pair, "suffix": s} for s in sufs]
     model = Stream(key, source_dir=source)
     prefix = torch.tensor(pre)
@@ -44,7 +45,7 @@ def qwen(key, source, texts, workers):
             x, kv = advance(model, i, x, pos)
             list(pool.map(step, batches))
             model.ws[i] = None
-            print("layer", i + 1, round(time.monotonic() - START, 1), flush=True)
+            print("layer", i + 1, round(time.monotonic() - start_time, 1), flush=True)
     margin = model.emit(rows, h[:, -1])
     return h.numpy(), margin.numpy()
 

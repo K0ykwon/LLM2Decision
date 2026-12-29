@@ -2,7 +2,11 @@
 
 [한국어](README.ko.md) · [Method](docs/method.md) · [Experiments](experiments/README.md) · [CPU runtime](runtime/README.md)
 
-**Give LLM2Decision a causal language model and get a smaller yes/no model.** It finds the decoder blocks, chooses a depth from multilingual representations and gradients, then saves the retained blocks with a linear decision head. The original model stays intact. Inference uses the exported checkpoint alone and generates no tokens.
+**Convert a causal language model into a smaller model that answers binary questions, scores candidates and ranks choices.** It finds the decoder blocks, chooses a depth from multilingual representations and gradients, then saves the retained blocks with a linear decision head. The original model stays intact. Inference uses the exported checkpoint alone and generates no tokens.
+
+[Six-model benchmark](experiments/transfer/) · [Candidate ranking](docs/candidates.md) · [Streaming calibration](docs/streaming.md) · [Hub exports](docs/hub.md)
+
+On 288 held-out English questions, the three Qwen2.5-Instruct sizes averaged 80.79% with automatic cuts, 80.21% with the one-token LM and 80.56% with a 75% cut. Automatic cuts saved another 1–3 blocks. The accuracy difference versus 75% was +0.23 points (95% interval −1.62 to +2.08). GPT-2, Pythia and SmolLM2 remained near chance.
 
 ## Convert a model
 
@@ -64,7 +68,7 @@ Each distinct answer is checked once with the existing readout. List length can 
 
 ## How many blocks are retained?
 
-Automatic conversion retained 12 of 30 blocks on SmolLM2-135M-Instruct, 5 of 12 on GPT-2 and 5 of 6 on Pythia-70M-deduped in FP32. Pythia only showed a transition in one of eight language omissions. The downstream accuracy table below covers the original Qwen experiments only.
+Automatic conversion retained 12 of 30 blocks on SmolLM2-135M-Instruct, 5 of 12 on GPT-2 and 5 of 6 on Pythia-70M-deduped in FP32. Pythia only showed a transition in one of eight language omissions. The six-model results are [reported separately](experiments/transfer/) from the earlier Qwen study below.
 
 ![Across eight languages, the 1.5B model selects block 20 of 28 at the end of a minimum-loss region. The 3B model selects block 25 of 36 at its start.](docs/depth.svg)
 
@@ -101,7 +105,7 @@ else:
 
 The rule returns `undetected` when there is insufficient evidence of a transition. It never uses downstream accuracy to choose a cut. See the [array format, equations and assumptions](docs/method.md).
 
-## What the experiment shows
+## Earlier Qwen study on CoLA, QNLI and COPA
 
 We fixed the cuts before scoring three new English tasks. Each task contributed 64 inputs. COPA used both answer orders of 32 sources. Full depth compares the two candidate first-token logits on the same prompts.
 

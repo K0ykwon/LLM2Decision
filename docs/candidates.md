@@ -70,3 +70,23 @@ python examples/candidate_trial.py ./compact --threads 1 > predictions.json
 | Pythia-70M-deduped FP32 | 5 / 6 | 6 / 10 | 3 / 10 | 9 / 20 | 11 | 0 |
 
 See the [raw margins](../examples/candidate_scores.csv) in the original candidate order. All indices start at zero. Empty score cells correspond to absent options. Results were measured on CPU with one thread. The examples are small and manually written. They demonstrate API behavior and provide little evidence about accuracy on other tasks or languages. The two language subsets have different questions, so their scores cannot isolate a language effect.
+
+## Paired Qwen comparison
+
+The [batched comparison](../experiments/transfer/choices.py) uses the same 20 questions and 62 verification prompts as the integration trial. For each candidate, the full model computes the difference between the native affirmative and negative next-token logits. The automatic method applies the fixed decision head to the selected block from the same forward pass. Each method chooses its own highest-scoring candidate. This trial measures accuracy only. It runs the full backbone to collect both sets of scores, so its runtime cannot establish a speedup.
+
+| Qwen2.5-Instruct | Retained | Full LM correct | Automatic correct | Only LM correct | Only automatic correct | Same winner |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [0.5B](../experiments/transfer/choices/q25.json) | 15 / 24 | 12 / 20 | 13 / 20 | 3 | 4 | 10 / 20 |
+| [1.5B](../experiments/transfer/choices/q15.json) | 20 / 28 | 20 / 20 | 19 / 20 | 1 | 0 | 19 / 20 |
+| [3B](../experiments/transfer/choices/q30.json) | 25 / 36 | 20 / 20 | 20 / 20 | 0 | 0 | 20 / 20 |
+
+Neither method had an exact tie for first place. On 0.5B, the two methods picked different answers on half the questions even though their totals differed by just one. The 1.5B automatic head missed one Korean item. Both full 1.5B and full 3B reached the ceiling on these examples. This small, manually written set cannot establish accuracy gains or equivalence on harder tasks. Keep it separate from the [held-out binary evaluation](../experiments/transfer/PROTOCOL.md).
+
+For the 0.5B automatic method, all 20 batched winners matched the separately loaded export in the integration trial. The largest absolute difference across its 62 candidate margins was approximately 4.04 × 10⁻⁶. This check compares the two implementations of the decision head. The full LM uses a different scoring function.
+
+To run the comparison from the repository root, point the script at the original checkpoint and the all-depth heads produced by [reference calibration](../runtime/README.md).
+
+```bash
+python experiments/transfer/choices.py q25 runtime/raw/q25 runtime/refit/q25_heads.npz q25.json --workers 2
+```
