@@ -46,6 +46,8 @@ The converter discovers the block stack by structure. There is no model-name or 
 
 ## How many blocks are retained?
 
+Automatic conversion retained 12 of 30 blocks on SmolLM2-135M-Instruct, 5 of 12 on GPT-2 and 5 of 6 on Pythia-70M-deduped in FP32. Pythia only showed a transition in one of eight language omissions. The downstream accuracy table below covers the original Qwen experiments only.
+
 ![Across eight languages, the 1.5B model selects block 20 of 28 at the end of a minimum-loss region. The 3B model selects block 25 of 36 at its start.](docs/depth.svg)
 
 The two lines show mean cosine similarity across language pairs. The shaded blocks minimize the trend loss. A dashed line marks the selected depth. The rule can choose either endpoint or an interior candidate.

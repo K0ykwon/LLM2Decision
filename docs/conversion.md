@@ -60,13 +60,14 @@ All automatic runs used the same 96 calibration questions and eight languages. N
 
 | Checkpoint | Calibration | Candidates | Retained | Export parameters | Valid language omissions |
 | --- | --- | --- | ---: | ---: | ---: |
+| [SmolLM2-135M-Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/tree/12fd25f77366fa6b3b4b768ec3050bf629380bac) | Transformers BF16 | [12–14, 17–20](checkpoints/smollm2-bf16.json) | 12 / 30 | 70,793,864 | 8 / 8 |
 | [GPT-2](https://huggingface.co/openai-community/gpt2/tree/607a30d783dfa663caf39e06633721c8d4cfcd7e) | Transformers FP32 | [3, 5, 7](checkpoints/gpt2.json) | 5 / 12 | 74,825,480 | 8 / 8 |
 | [Pythia-70M-deduped](https://huggingface.co/EleutherAI/pythia-70m-deduped/tree/e93a9faa9c77e5d09219f6c868bfc7a1bd65593c) | Transformers FP32 | [5](checkpoints/pythia-fp32.json) | 5 / 6 | 41,519,112 | 1 / 8 |
 | [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775) | CPU reference | 14, 15 | 15 / 24 | 359,821,320 | 8 / 8 |
 
-The GPT-2 and Pythia conversions used the Transformers implementation on CPU with Python 3.12, PyTorch 2.5.1 and Transformers 4.51.3. The source models had 124,439,808 and 70,426,624 parameters respectively. Pythia has separate input and output embeddings, so removing its vocabulary projection accounts for much of the reduction. The saved models reproduced the decision margins computed from the corresponding original block on one input translated into eight languages. This checks serialization. Task accuracy requires a separate evaluation.
+The SmolLM2, GPT-2 and Pythia conversions used the Transformers implementation on CPU with Python 3.12, PyTorch 2.5.1 and Transformers 4.51.3. The source models had 134,515,008, 124,439,808 and 70,426,624 parameters respectively. Pythia has separate input and output embeddings, so removing its vocabulary projection accounts for much of the reduction. The saved models reproduced the decision margins computed from the corresponding original block on one input translated into eight languages. This checks serialization. Task accuracy requires a separate evaluation.
 
-The selected Pythia depth was especially sensitive to language choice. Its exported classifier also answered “아니요” to “고래는 포유류인가요?” in a separate spot check. There is no downstream accuracy claim for either model. The [task accuracy results](../experiments/README.md) cover the original Qwen study only.
+The selected Pythia depth was especially sensitive to language choice. Its exported classifier also answered “아니요” to “고래는 포유류인가요?” in a separate spot check. The CPU run with Pythia in its native FP16 was stopped for runtime reasons. The table reports the completed FP32 run. No downstream accuracy was measured for the three additional checkpoints. The [task accuracy results](../experiments/README.md) cover the original Qwen study only.
 
 The GPT-2 example with `--depth 3` above is a separate manual run. It kept 60,649,736 parameters and returned a Korean decision after reloading in a fresh process. The reference Qwen export also matched across eight languages when loaded with its standalone script.
 
