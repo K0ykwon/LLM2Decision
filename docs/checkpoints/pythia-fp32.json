@@ -1,0 +1,118 @@
+{
+  "blocks": 6,
+  "candidates": [
+    5
+  ],
+  "selected": 5,
+  "bootstrap_n": 1000,
+  "languages": 8,
+  "valid_bootstrap": 852,
+  "valid_omissions": 1,
+  "status": "selected",
+  "profile": [
+    {
+      "depth": 1,
+      "D": 0.1291295737028122,
+      "g": 0.2692396640777588,
+      "loss": 2,
+      "candidate": false,
+      "bootstrap_regret": 0.853,
+      "language_regret": 0.25,
+      "worst_mean_regret": 0.853,
+      "bootstrap_edge_count": 0,
+      "language_edge_count": 0,
+      "min_edge_support": 0.0,
+      "final_tie": false,
+      "selected": false
+    },
+    {
+      "depth": 2,
+      "D": 0.08736320585012436,
+      "g": 0.13965605199337006,
+      "loss": 3,
+      "candidate": false,
+      "bootstrap_regret": 1.852,
+      "language_regret": 1.25,
+      "worst_mean_regret": 1.852,
+      "bootstrap_edge_count": 0,
+      "language_edge_count": 0,
+      "min_edge_support": 0.0,
+      "final_tie": false,
+      "selected": false
+    },
+    {
+      "depth": 3,
+      "D": 0.13191811740398407,
+      "g": 0.1407514214515686,
+      "loss": 2,
+      "candidate": false,
+      "bootstrap_regret": 0.998,
+      "language_regret": 0.625,
+      "worst_mean_regret": 0.998,
+      "bootstrap_edge_count": 0,
+      "language_edge_count": 0,
+      "min_edge_support": 0.0,
+      "final_tie": false,
+      "selected": false
+    },
+    {
+      "depth": 4,
+      "D": 0.3087725043296814,
+      "g": 0.03657979145646095,
+      "loss": 2,
+      "candidate": false,
+      "bootstrap_regret": 0.998,
+      "language_regret": 0.625,
+      "worst_mean_regret": 0.998,
+      "bootstrap_edge_count": 0,
+      "language_edge_count": 0,
+      "min_edge_support": 0.0,
+      "final_tie": false,
+      "selected": false
+    },
+    {
+      "depth": 5,
+      "D": 0.3434722423553467,
+      "g": 0.045938827097415924,
+      "loss": 1,
+      "candidate": true,
+      "bootstrap_regret": 0.002,
+      "language_regret": 0.125,
+      "worst_mean_regret": 0.125,
+      "bootstrap_edge_count": 852,
+      "language_edge_count": 1,
+      "min_edge_support": 0.125,
+      "final_tie": true,
+      "selected": true
+    },
+    {
+      "depth": 6,
+      "D": 0.25047409534454346,
+      "g": 0.03958228975534439,
+      "loss": 2,
+      "candidate": false,
+      "bootstrap_regret": 1.002,
+      "language_regret": 1.0,
+      "worst_mean_regret": 1.002,
+      "bootstrap_edge_count": 0,
+      "language_edge_count": 0,
+      "min_edge_support": 0.0,
+      "final_tie": false,
+      "selected": false
+    }
+  ],
+  "left": 5,
+  "right": 5,
+  "joint": 5,
+  "disagreement": null,
+  "ratio": 5,
+  "min_risk_depths": [
+    5
+  ],
+  "tied_depths": [
+    5
+  ],
+  "minimum_loss": 1,
+  "selected_risk": 0.125,
+  "selected_edge_support": 0.125
+}

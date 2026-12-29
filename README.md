@@ -31,8 +31,10 @@ print(loaded("서울은 대한민국의 수도인가요?", lang="ko"))
 
 You can also pass a Hugging Face ID or local directory as the first argument and omit the tokenizer. Choose a fresh output directory. Without `output_dir`, the result owns a temporary export. Call `decision.save_pretrained("my-model")` to keep it.
 
+For a complete run from a model ID, try the following. The [checkpoint notes](docs/conversion.md#real-checkpoints) include the observed cuts and the exact model revisions.
+
 ```bash
-llm2decision convert ./my-checkpoint --out compact
+llm2decision convert openai-community/gpt2 --out compact
 llm2decision predict compact 'Is a whale a mammal?' --lang en --json
 ```
 

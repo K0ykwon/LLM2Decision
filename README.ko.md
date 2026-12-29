@@ -31,8 +31,10 @@ print(loaded("서울은 대한민국의 수도인가요?", lang="ko"))
 
 Hugging Face 모델 ID나 로컬 체크포인트 경로를 첫 인자로 넘기면 토크나이저도 함께 불러온다. 출력 위치는 새 디렉터리여야 한다. `output_dir`을 생략하면 임시 저장하며 `decision.save_pretrained("my-model")`로 보관할 수 있다.
 
+모델 ID만으로 실행하려면 아래처럼 쓴다. [실제 가중치 변환 기록](docs/conversion.md#real-checkpoints)에 모델별 리비전과 선택 결과를 정리했다.
+
 ```bash
-llm2decision convert ./my-checkpoint --out compact
+llm2decision convert openai-community/gpt2 --out compact
 llm2decision predict compact '고래는 포유류인가요?' --lang ko --json
 ```
 

@@ -54,4 +54,35 @@ On Linux, three exact Qwen2.5-Instruct snapshots can use the [reference CPU impl
 
 `python -m unittest discover -s tests -v` exercises compact, randomly initialized GPT-2, Llama, OPT, GPT-NeoX, Qwen2 and Gemma 2 configurations when the conversion dependencies are installed. Tests compare the retained block's raw output against the same block in the original before and after serialization. Separate tests cover the direct API, a one-block result, offline prediction, preserving the caller's model and abstention.
 
-With real weights on CPU (Python 3.12, PyTorch 2.5.1, Transformers 4.51.3), the Qwen2.5-0.5B-Instruct reference path selected 15 of 24 blocks and reproduced the exported margins across eight languages. A separate local GPT-2 conversion with `--depth 3` retained 3 of 12 blocks and 60,649,736 parameters including the readout. The CLI reloaded it in a fresh process and returned a Korean decision. These are conversion checks. The [task accuracy results](../experiments/README.md) cover the original Qwen study only.
+## Real checkpoints
+
+All automatic runs used the same 96 calibration questions and eight languages. No downstream score entered selection. Click a candidate list for the measured policy. The last column counts how often *any* valid transition appeared when leaving out one language at a time. Different depths can minimize the loss on different runs.
+
+| Checkpoint | Calibration | Candidates | Retained | Export parameters | Valid language omissions |
+| --- | --- | --- | ---: | ---: | ---: |
+| [GPT-2](https://huggingface.co/openai-community/gpt2/tree/607a30d783dfa663caf39e06633721c8d4cfcd7e) | Transformers FP32 | [3, 5, 7](checkpoints/gpt2.json) | 5 / 12 | 74,825,480 | 8 / 8 |
+| [Pythia-70M-deduped](https://huggingface.co/EleutherAI/pythia-70m-deduped/tree/e93a9faa9c77e5d09219f6c868bfc7a1bd65593c) | Transformers FP32 | [5](checkpoints/pythia-fp32.json) | 5 / 6 | 41,519,112 | 1 / 8 |
+| [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775) | CPU reference | 14, 15 | 15 / 24 | 359,821,320 | 8 / 8 |
+
+The GPT-2 and Pythia conversions used the Transformers implementation on CPU with Python 3.12, PyTorch 2.5.1 and Transformers 4.51.3. The source models had 124,439,808 and 70,426,624 parameters respectively. Pythia has separate input and output embeddings, so removing its vocabulary projection accounts for much of the reduction. The saved models reproduced the decision margins computed from the corresponding original block on one input translated into eight languages. This checks serialization. Task accuracy requires a separate evaluation.
+
+The selected Pythia depth was especially sensitive to language choice. Its exported classifier also answered “아니요” to “고래는 포유류인가요?” in a separate spot check. There is no downstream accuracy claim for either model. The [task accuracy results](../experiments/README.md) cover the original Qwen study only.
+
+The GPT-2 example with `--depth 3` above is a separate manual run. It kept 60,649,736 parameters and returned a Korean decision after reloading in a fresh process. The reference Qwen export also matched across eight languages when loaded with its standalone script.
+
+To reproduce the Pythia run, load its weights in FP32 before conversion. Use a fresh output directory.
+
+```python
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from llm2decision import convert
+
+source = "EleutherAI/pythia-70m-deduped"
+revision = "e93a9faa9c77e5d09219f6c868bfc7a1bd65593c"
+tokenizer = AutoTokenizer.from_pretrained(source, revision=revision)
+model = AutoModelForCausalLM.from_pretrained(
+    source, revision=revision, torch_dtype=torch.float32, use_safetensors=True
+).eval().requires_grad_(False)
+decision = convert(model, tokenizer, output_dir="pythia-decision")
+print(decision.depth, decision.policy["valid_omissions"])
+```
