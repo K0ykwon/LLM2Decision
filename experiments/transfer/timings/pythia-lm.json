@@ -1,0 +1,60 @@
+{
+  "key": "pythia",
+  "arm": "lm",
+  "depth": 6,
+  "threads": 4,
+  "params": 70426624,
+  "weights": 281706496,
+  "peak_rss": 825798656,
+  "p50_ms": 81.606316,
+  "p95_ms": 154.98342079999998,
+  "qps": 10.70947583370128,
+  "read_bytes": 0,
+  "samples": [
+    {
+      "index": 0,
+      "ms": 76.823943,
+      "agree": true
+    },
+    {
+      "index": 96,
+      "ms": 193.00756,
+      "agree": true
+    },
+    {
+      "index": 192,
+      "ms": 81.606316,
+      "agree": true
+    },
+    {
+      "index": 1,
+      "ms": 92.93016,
+      "agree": true
+    },
+    {
+      "index": 97,
+      "ms": 97.947212,
+      "agree": true
+    },
+    {
+      "index": 193,
+      "ms": 70.105391,
+      "agree": true
+    },
+    {
+      "index": 2,
+      "ms": 83.963832,
+      "agree": true
+    },
+    {
+      "index": 98,
+      "ms": 72.51398,
+      "agree": true
+    },
+    {
+      "index": 194,
+      "ms": 71.47887,
+      "agree": true
+    }
+  ]
+}

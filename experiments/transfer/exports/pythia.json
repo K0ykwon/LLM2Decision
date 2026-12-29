@@ -1,0 +1,25 @@
+{
+  "key": "pythia",
+  "files": 8,
+  "export_bytes": 169659596,
+  "safetensors_bytes": 166081016,
+  "depth": 5,
+  "params": 41519112,
+  "samples": [
+    {
+      "index": 0,
+      "margin": -0.13566617239551187,
+      "agree": true
+    },
+    {
+      "index": 96,
+      "margin": -0.039977062338663064,
+      "agree": true
+    },
+    {
+      "index": 192,
+      "margin": 0.10580403129544745,
+      "agree": true
+    }
+  ]
+}

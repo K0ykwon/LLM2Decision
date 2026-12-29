@@ -1,0 +1,25 @@
+{
+  "key": "smol",
+  "files": 10,
+  "export_bytes": 146411131,
+  "safetensors_bytes": 141598128,
+  "depth": 12,
+  "params": 70793864,
+  "samples": [
+    {
+      "index": 0,
+      "margin": 0.3447373577920865,
+      "agree": true
+    },
+    {
+      "index": 96,
+      "margin": -0.40810384681970624,
+      "agree": true
+    },
+    {
+      "index": 192,
+      "margin": 0.035989417302269455,
+      "agree": true
+    }
+  ]
+}

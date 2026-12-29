@@ -1,0 +1,60 @@
+{
+  "key": "q15",
+  "arm": "random",
+  "depth": 23,
+  "threads": 4,
+  "params": 1309725192,
+  "weights": 2619459648,
+  "peak_rss": 2726903808,
+  "p50_ms": 1798.285144,
+  "p95_ms": 2249.1560126,
+  "qps": 0.5441288709633046,
+  "read_bytes": 0,
+  "samples": [
+    {
+      "index": 0,
+      "ms": 2178.552968,
+      "agree": true
+    },
+    {
+      "index": 96,
+      "ms": 2140.410522,
+      "agree": true
+    },
+    {
+      "index": 192,
+      "ms": 1521.178135,
+      "agree": true
+    },
+    {
+      "index": 1,
+      "ms": 2296.224709,
+      "agree": true
+    },
+    {
+      "index": 97,
+      "ms": 1741.790333,
+      "agree": true
+    },
+    {
+      "index": 193,
+      "ms": 1364.859705,
+      "agree": true
+    },
+    {
+      "index": 2,
+      "ms": 1945.829678,
+      "agree": true
+    },
+    {
+      "index": 98,
+      "ms": 1798.285144,
+      "agree": true
+    },
+    {
+      "index": 194,
+      "ms": 1553.06816,
+      "agree": true
+    }
+  ]
+}

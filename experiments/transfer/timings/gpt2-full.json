@@ -1,0 +1,60 @@
+{
+  "key": "gpt2",
+  "arm": "full",
+  "depth": 12,
+  "threads": 4,
+  "params": 124440584,
+  "weights": 497765440,
+  "peak_rss": 830709760,
+  "p50_ms": 313.60391,
+  "p95_ms": 461.4434562,
+  "qps": 2.923803483494514,
+  "read_bytes": 0,
+  "samples": [
+    {
+      "index": 0,
+      "ms": 274.83079,
+      "agree": true
+    },
+    {
+      "index": 96,
+      "ms": 377.118085,
+      "agree": true
+    },
+    {
+      "index": 192,
+      "ms": 421.850157,
+      "agree": true
+    },
+    {
+      "index": 1,
+      "ms": 487.838989,
+      "agree": true
+    },
+    {
+      "index": 97,
+      "ms": 313.60391,
+      "agree": true
+    },
+    {
+      "index": 193,
+      "ms": 259.624983,
+      "agree": true
+    },
+    {
+      "index": 2,
+      "ms": 309.595496,
+      "agree": true
+    },
+    {
+      "index": 98,
+      "ms": 311.40163,
+      "agree": true
+    },
+    {
+      "index": 194,
+      "ms": 322.318215,
+      "agree": true
+    }
+  ]
+}

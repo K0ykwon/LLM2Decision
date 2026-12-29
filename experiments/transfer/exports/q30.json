@@ -1,0 +1,25 @@
+{
+  "key": "q30",
+  "files": 37,
+  "export_bytes": 4483312862,
+  "safetensors_bytes": 4476213088,
+  "depth": 25,
+  "params": 2238091784,
+  "samples": [
+    {
+      "index": 0,
+      "margin": 92.83301136228225,
+      "agree": true
+    },
+    {
+      "index": 96,
+      "margin": 66.31913080880118,
+      "agree": true
+    },
+    {
+      "index": 192,
+      "margin": -86.99964171537101,
+      "agree": true
+    }
+  ]
+}

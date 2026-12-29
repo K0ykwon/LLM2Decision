@@ -53,3 +53,18 @@ Each cell shows one-token LM → automatic decision accuracy (%). The three task
 - The [protocol](PROTOCOL.md) fixes the depths from prior multilingual calibration. No cross-validation on evaluation items, downstream training, or downstream depth selection. There are 288 sources shared by six models. Each paired bootstrap draw resamples sources within task and class and shares indices across models. The 20,000 draws hold the tasks, cuts and models fixed. The Qwen-only breakdown is exploratory. Intervals are unadjusted, with no equivalence margin.
 - The Qwen runs reused archived heads. Heads for the three Transformers backbones were refit on the same 96 multilingual calibration items with frozen depths. Small numerical differences can arise from batching. The [candidate experiment](../../docs/candidates.md) is a separate English and Korean trial.
 - [Per-item correctness](scores/) covers the LM and every nonempty prefix. [Accuracy tables](accuracy.csv) contain per-task scores and paired intervals as fractions. [Plot code](plot.py) regenerates the figure. The [reproduction guide](REPRODUCE.md) gives the exact commands. No weights or benchmark prose are distributed here.
+
+## Inference and checkpoint size
+
+One-token LM → automatic cut. Time is median batch-one latency. RSS is peak resident memory of the process. Export size includes the tokenizer and auxiliary files.
+
+| Backbone | Median (ms) | Speedup | Peak RSS (MiB) | Tensor size (MiB) | Export (MiB) |
+|---|---:|---:|---:|---:|---:|
+| Qwen2.5 0.5B | 1,705.6 → 941.5 | 1.81× | 1,301 → 781 | 942.3 → 686.3 | 693.1 |
+| Qwen2.5 1.5B | 4,437.3 → 3,108.2 | 1.43× | 3,546 → 2,332 | 2,944.4 → 2,230.3 | 2,237.1 |
+| Qwen2.5 3B | 6,359.5 → 3,908.5 | 1.63× | 6,588 → 4,358 | 5,886.0 → 4,268.8 | 4,275.6 |
+| Pythia 70M | 81.6 → 81.0 | 1.01× | 788 → 626 | 268.7 → 158.4 | 161.8 |
+| GPT-2 | 286.5 → 205.8 | 1.39× | 934 → 599 | 474.7 → 285.4 | 290.0 |
+| SmolLM2 135M | 869.4 → 345.5 | 2.52× | 683 → 523 | 256.6 → 135.0 | 139.6 |
+
+Four CPU threads, three warmups and nine timed inputs per configuration. Timing includes tokenization and a full vocabulary projection for the LM. The same Pythia cut appears three times and shows timing noise. 3 of 30 configurations recorded storage reads during timing. The timed predictions matched 270/270 batched decisions. Reloaded automatic checkpoints matched 18/18 sampled decisions. [All five configurations per model, p95, QPS, raw memory and limitations](BENCHMARK.md).

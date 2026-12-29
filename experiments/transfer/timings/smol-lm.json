@@ -1,0 +1,60 @@
+{
+  "key": "smol",
+  "arm": "lm",
+  "depth": 30,
+  "threads": 4,
+  "params": 134515008,
+  "weights": 269030016,
+  "peak_rss": 716521472,
+  "p50_ms": 869.379985,
+  "p95_ms": 1129.315074,
+  "qps": 1.1035259313454717,
+  "read_bytes": 0,
+  "samples": [
+    {
+      "index": 0,
+      "ms": 869.379985,
+      "agree": true
+    },
+    {
+      "index": 96,
+      "ms": 848.505505,
+      "agree": true
+    },
+    {
+      "index": 192,
+      "ms": 851.725845,
+      "agree": true
+    },
+    {
+      "index": 1,
+      "ms": 1006.486405,
+      "agree": true
+    },
+    {
+      "index": 97,
+      "ms": 1152.178316,
+      "agree": true
+    },
+    {
+      "index": 193,
+      "ms": 629.782015,
+      "agree": true
+    },
+    {
+      "index": 2,
+      "ms": 983.251749,
+      "agree": true
+    },
+    {
+      "index": 98,
+      "ms": 1095.020211,
+      "agree": true
+    },
+    {
+      "index": 194,
+      "ms": 719.346011,
+      "agree": true
+    }
+  ]
+}

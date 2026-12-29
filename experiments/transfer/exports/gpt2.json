@@ -1,0 +1,25 @@
+{
+  "key": "gpt2",
+  "files": 10,
+  "export_bytes": 304130612,
+  "safetensors_bytes": 299304456,
+  "depth": 5,
+  "params": 74825480,
+  "samples": [
+    {
+      "index": 0,
+      "margin": -0.06468315881540299,
+      "agree": true
+    },
+    {
+      "index": 96,
+      "margin": -0.4378002857108808,
+      "agree": true
+    },
+    {
+      "index": 192,
+      "margin": -0.12527798170110815,
+      "agree": true
+    }
+  ]
+}

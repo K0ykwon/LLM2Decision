@@ -19,7 +19,7 @@ jobs:
       - run: python -m pip install .
       - run: python -m unittest discover -s tests -v
       - run: python experiments/replay.py
-      - run: OPENBLAS_NUM_THREADS=1 python experiments/transfer/replay.py --accuracy-only --verify
+      - run: OPENBLAS_NUM_THREADS=1 python experiments/transfer/replay.py --verify
       - run: llm2decision experiments/calibration --out outputs
       - run: python -m compileall -q runtime
   conversion:
