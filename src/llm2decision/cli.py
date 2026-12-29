@@ -1,4 +1,4 @@
-"""Command-line interface for reproducible offline depth selection."""
+"""Command-line interface for depth selection, conversion and inference."""
 
 import argparse
 import hashlib
@@ -13,14 +13,37 @@ from ._runtime.panel import LANGS
 from .conversion import DecisionModel, _require_runtime, convert
 from .selector import select_npz
 
+_MODEL_COMMANDS = {
+    "convert": "Turn a causal LM into a binary decision model.",
+    "predict": "Answer a binary question.",
+    "binary": "Answer a binary question (alias of predict).",
+    "score": "Return the signed margin for one proposed answer.",
+    "choose": "Return the top candidate, keeping input order for tied scores.",
+    "rank": "List candidates from highest to lowest margin.",
+}
+
+
+def _infer(model, action, args):
+    if action == "rank":
+        rows = model.rank(args.question, args.candidates, lang=args.lang)
+        return rows, "\n".join(
+            f"{row['index']}\t{row['score']}\t{row['candidate']}" for row in rows
+        )
+    if action == "choose":
+        row = model.choose(args.question, args.candidates, lang=args.lang)
+        return row, row["candidate"]
+    if action == "score":
+        score = model.score(args.question, args.candidate, lang=args.lang)
+        return {"candidate": args.candidate, "score": score}, str(score)
+    row = model.binary(args.question, lang=args.lang)
+    return row, row["answer"]
+
 
 def _model_command(action, argv):
     build = action == "convert"
     parser = argparse.ArgumentParser(
         prog="llm2decision " + action,
-        description="Turn a causal LM into a binary decision model."
-        if build
-        else "Answer a binary question with an exported decision model.",
+        description=_MODEL_COMMANDS[action],
     )
     if build:
         parser.add_argument(
@@ -50,12 +73,27 @@ def _model_command(action, argv):
             help="Manual number of blocks to keep (default: select automatically)",
         )
         parser.add_argument("--revision", help="Hub revision for Transformers")
+        parser.add_argument("--device", help="Conversion device, e.g. cpu or cuda:0")
+        parser.add_argument(
+            "--stream",
+            action="store_true",
+            help="Stream model blocks during conversion",
+        )
         parser.add_argument(
             "--jobs", type=int, default=4, help="CPU workers for the reference runtime"
         )
     else:
-        parser.add_argument("directory", type=Path, help="Exported model directory")
-        parser.add_argument("question")
+        parser.add_argument(
+            "directory", help="Exported directory or Hub namespace/model"
+        )
+        parser.add_argument(
+            "question",
+            help="Question text. For candidate commands, {candidate} enables direct substitution.",
+        )
+        if action in {"choose", "rank"}:
+            parser.add_argument("candidates", nargs="+", help="Ordered answer choices")
+        elif action == "score":
+            parser.add_argument("candidate", help="One proposed answer")
         parser.add_argument("--lang", choices=LANGS, default="en")
         parser.add_argument(
             "--threads", type=int, default=4, help="CPU inference threads"
@@ -75,6 +113,8 @@ def _model_command(action, argv):
                 depth=args.depth,
                 block_path=args.block_path,
                 revision=args.revision,
+                device=args.device,
+                stream=args.stream,
             ) as model:
                 row = {
                     "directory": str(args.out),
@@ -93,8 +133,7 @@ def _model_command(action, argv):
 
             torch.set_num_threads(args.threads)
             with DecisionModel.from_pretrained(args.directory) as model:
-                row = model.predict(args.question, lang=args.lang)
-                message = row["answer"]
+                row, message = _infer(model, action, args)
         print(
             json.dumps(row, ensure_ascii=False, allow_nan=False)
             if args.json
@@ -129,11 +168,24 @@ def _save(path: Path, data: str) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
-    if argv and argv[0] in {"convert", "predict"}:
+    if argv and argv[0] == "push":
+        from .hub import push_cli
+
+        return push_cli(argv[1:])
+    if argv and argv[0] in _MODEL_COMMANDS:
         return _model_command(argv[0], argv[1:])
     parser = argparse.ArgumentParser(
         description="Choose how many transformer blocks to retain, or convert a model directly.",
-        epilog="Model commands (install the convert extra):\n  llm2decision convert ./my-checkpoint --out compact\n  llm2decision predict compact 'Is a whale a mammal?'\nRun either command with --help for details.",
+        epilog=(
+            "Model commands (install the convert extra)\n"
+            "  llm2decision convert ./my-checkpoint --out compact\n"
+            "  llm2decision binary compact 'Is a whale a mammal?'  (also predict)\n"
+            "  llm2decision score compact 'What color is snow?' white\n"
+            "  llm2decision choose compact 'What color is snow?' red white blue\n"
+            "  llm2decision rank compact 'What color is snow?' red white blue --json\n"
+            "  llm2decision push compact user/model\n"
+            "Run any command with --help for details."
+        ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument(

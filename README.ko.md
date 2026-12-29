@@ -6,11 +6,13 @@
 
 ## 모델 변환
 
-Python 3.10 이상에서 설치한다.
+Python 3.10 이상에서 설치한다. 배포 패키지 이름은 `llm2decision-depth`다. PyPI에 같은 모듈 이름을 쓰는 별도 프로젝트가 있으므로 새 가상환경을 권장한다.
 
 ```bash
 git clone https://github.com/K0ykwon/LLM2Decision.git
 cd LLM2Decision
+python -m venv .venv
+source .venv/bin/activate
 python -m pip install '.[convert]'
 ```
 
@@ -27,6 +29,7 @@ decision.close()
 # 원본 모델 없이 다른 프로세스에서 다시 열기
 loaded = DecisionModel.from_pretrained("compact")
 print(loaded("서울은 대한민국의 수도인가요?", lang="ko"))
+print(loaded.choose("어느 도시가 일본에 있나요?", ["도쿄", "리마", "로마"], lang="ko"))
 ```
 
 Hugging Face 모델 ID나 로컬 체크포인트 경로를 첫 인자로 넘기면 토크나이저도 함께 불러온다. 출력 위치는 새 디렉터리여야 한다. `output_dir`을 생략하면 임시 저장하며 `decision.save_pretrained("my-model")`로 보관할 수 있다.
@@ -41,6 +44,21 @@ llm2decision predict compact '고래는 포유류인가요?' --lang ko --json
 모델명이나 파라미터 수로 지원 여부를 정하지 않는다. 백본에서 블록 묶음을 자동으로 찾고, 후보가 여럿이면 `model.base_model` 기준으로 `block_path="decoder.layers"`처럼 지정할 수 있다. 자동 선택에는 미분 가능한 다음 토큰 점수와 순서대로 한 번씩 실행되는 디코더 블록이 필요하다. 저장한 백본은 `AutoModel`로 다시 열 수 있어야 한다. [변환 조건과 실제 확인한 모델](docs/conversion.md)을 참고한다.
 
 분기점을 찾지 못하면 이유를 알리고 저장을 중단한다. `depth=k` 또는 `--depth k`를 직접 지정하면 처음 *k*개 블록만 실행해 판독기를 계산한다. 이때 기울기를 구하지 않으며 결과에 `selection="manual"`을 기록한다.
+
+## 후보 선택과 배포
+
+| 작업 | 사용법 |
+| --- | --- |
+| 이진 판단 | `decision.binary(question)` |
+| 후보 한 개의 점수 | `decision.score(question, candidate)` |
+| 1순위 선택 | `decision.choose(question, candidates)` |
+| 전체 순위 | `decision.rank(question, candidates)` |
+
+각 후보를 한 번씩 검증한다. 후보 수는 가변이고 과제별 추가 학습은 없다. 점수는 확률로 보정되지 않았다. [후보별 점수와 20문항 실험](docs/candidates.md)에서 실제 결과를 볼 수 있다.
+
+- [GPU 보정과 블록별 스트리밍](docs/streaming.md)에서 `--device cuda:0,cuda:1 --stream` 사용법과 메모리 조건을 확인할 수 있다. 추론은 CPU에서 실행한다.
+- [Hugging Face Hub](docs/hub.md)에 변환한 모델을 저장하고 내려받을 수 있다. 새 저장소의 기본 공개 범위는 비공개다.
+- [새 과제 평가 계획](experiments/transfer/PROTOCOL.md)에는 고정 75% 깊이와 무작위 깊이, 같은 평균 깊이의 인접층 비교가 포함된다.
 
 ## 자동 선택 예시
 

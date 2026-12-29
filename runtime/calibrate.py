@@ -41,7 +41,7 @@ def fit_items():
     return [r for r in json.loads(source) if r["split"] == "fit"]
 
 
-def extract(key, items, work, jobs, source_dir):
+def extract(key, items, work, jobs, source_dir, device="cpu"):
     from tokenizers import Tokenizer
 
     if __package__:
@@ -61,6 +61,7 @@ def extract(key, items, work, jobs, source_dir):
         workers=jobs,
         cap=int(os.getenv("CAP", "550")),
         source_dir=source_dir,
+        device=device,
     )
     return path
 
@@ -92,7 +93,7 @@ def mean_heads(source, items, key):
     return {"delta_w": w, "delta_b": bias}
 
 
-def calibrate(key, source_dir, out, jobs=4, cache=None):
+def calibrate(key, source_dir, out, jobs=4, cache=None, device="cpu"):
     """Estimate the decision depth and heads from a checkpoint or cached h and g."""
     if key not in SHAPES:
         raise ValueError("Unsupported Qwen2.5-Instruct model")
@@ -107,7 +108,7 @@ def calibrate(key, source_dir, out, jobs=4, cache=None):
         raise ValueError("Use a separate output path to preserve the source cache")
     items = fit_items()
     with TemporaryDirectory(prefix="llm2decision-fit-") as tmp:
-        source = cache or extract(key, items, Path(tmp), jobs, Path(source_dir))
+        source = cache or extract(key, items, Path(tmp), jobs, Path(source_dir), device)
         heads = mean_heads(source, items, key)
         arrays = geometry.rebuild(source)
     calibration.parent.mkdir(parents=True, exist_ok=True)
@@ -137,12 +138,26 @@ def main():
         default=os.getenv("JOBS", "8"),
         help="Parallel extraction workers (default JOBS or 8)",
     )
+    parser.add_argument(
+        "--device", default="cpu", help="Calibration device (cpu, cuda or cuda:N)"
+    )
     args = parser.parse_args()
+    if args.cache is None:
+        import torch
+
+        # This isolated worker uses a pool of single-threaded CPU calls.
+        torch.set_num_threads(1)
+        torch.set_num_interop_threads(1)
     key, out = args.key, args.out.resolve()
     if args.jobs < 1:
         parser.error("--jobs must be positive")
     policy = calibrate(
-        key, args.source or ROOT / "raw" / key, out, jobs=args.jobs, cache=args.cache
+        key,
+        args.source or ROOT / "raw" / key,
+        out,
+        jobs=args.jobs,
+        cache=args.cache,
+        device=args.device,
     )
     print(
         key,

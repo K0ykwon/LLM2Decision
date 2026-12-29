@@ -1,0 +1,43 @@
+name: Publish release assets to PyPI
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing GitHub release tag
+        required: true
+        type: string
+permissions: {}
+jobs:
+  download:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Fetch the exact release artifacts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" --pattern "llm2decision_depth-${TAG#v}-py3-none-any.whl" --pattern "llm2decision_depth-${TAG#v}.tar.gz" --dir dist
+          test "$(find dist -type f | wc -l)" -eq 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-dist
+          path: dist/
+          if-no-files-found: error
+  publish:
+    needs: download
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/llm2decision-depth/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-dist
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1

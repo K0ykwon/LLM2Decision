@@ -1,0 +1,7 @@
+include README.ko.md CITATION.cff
+recursive-include docs *.md *.json *.svg
+recursive-include examples *.py *.csv
+recursive-include tests *.py
+recursive-include experiments *.md *.json *.csv *.sha256 *.npz *.py SHA256SUMS
+include runtime/README.md
+global-exclude *.safetensors *.bin *.pyc .env *.parquet

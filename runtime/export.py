@@ -66,7 +66,7 @@ def export(key, out, policy_dir, source_dir=None, provenance=None):
         elif __package__:
             from importlib.metadata import distribution
 
-            license_text = distribution("llm2decision").read_text("licenses/LICENSE")
+            license_text = distribution("llm2decision-depth").read_text("licenses/LICENSE")
             if license_text:
                 (stage / "LICENSE").write_text(license_text, encoding="utf-8")
         (stage / "refit").mkdir()

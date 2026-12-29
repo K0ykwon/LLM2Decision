@@ -159,12 +159,23 @@ def _readouts(hidden, items):
     return weights, biases
 
 
-def fit(model, tokenizer, blocks, *, batch_size=8, original_depth=None):
+def fit(
+    model,
+    tokenizer,
+    blocks,
+    *,
+    batch_size=8,
+    original_depth=None,
+    device=None,
+    stream=False,
+):
     """Calibrate all blocks, or only the last block of an explicit prefix.
 
     For manual conversion, model is already truncated and original_depth
     records how many blocks were present before truncation.
     """
+    from .streaming import collect
+
     blocks = tuple(blocks)
     if type(batch_size) is not int or batch_size < 1:
         raise ValueError("batch_size must be a positive integer")
@@ -175,12 +186,16 @@ def fit(model, tokenizer, blocks, *, batch_size=8, original_depth=None):
         tokens(tokenizer, item["q"][lang], lang) for item in items for lang in LANGS
     ]
     manual = original_depth is not None
-    hidden, grads = _states(
+    hidden, grads = collect(
+        _states,
         model,
-        blocks[-1:] if manual else blocks,
+        blocks,
         records,
         batch_size,
+        languages=len(LANGS),
         with_gradients=not manual,
+        device=device,
+        stream=stream,
     )
     weights, biases = _readouts(hidden, items)
     if manual:
@@ -213,6 +228,10 @@ def fit(model, tokenizer, blocks, *, batch_size=8, original_depth=None):
         "languages": list(LANGS),
         "examples": len(records),
         "batch_size": batch_size,
+        "device": str(
+            device if device is not None else model.get_input_embeddings().weight.device
+        ),
+        "stream": stream,
         "max_prompt_tokens": max(len(ids) for ids, _ in records),
         "answer_ids": {lang: list(records[i][1]) for i, lang in enumerate(LANGS)},
     }

@@ -3,8 +3,8 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "llm2decision"
-version = "0.2.0"
+name = "llm2decision-depth"
+version = "0.3.0"
 description = "Convert a causal language model to a truncated binary decision model using multilingual layer selection."
 readme = "README.md"
 authors = [{name = "K0ykwon"}]
@@ -20,7 +20,8 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-convert = ["torch>=2.5", "safetensors>=0.4", "transformers>=4.51,<6", "sentencepiece>=0.2"]
+convert = ["torch>=2.5", "safetensors>=0.4", "transformers>=4.51,<6", "sentencepiece>=0.2", "huggingface-hub>=0.30"]
+bench = ["pyarrow>=16"]
 
 [project.scripts]
 llm2decision = "llm2decision.cli:main"

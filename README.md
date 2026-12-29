@@ -6,11 +6,13 @@
 
 ## Convert a model
 
-Use Python 3.10 or later. Install from the repository root.
+Use Python 3.10 or later. The distribution name is `llm2decision-depth`. Another project uses the same Python import name on PyPI, so use a fresh virtual environment.
 
 ```bash
 git clone https://github.com/K0ykwon/LLM2Decision.git
 cd LLM2Decision
+python -m venv .venv
+source .venv/bin/activate
 python -m pip install '.[convert]'
 ```
 
@@ -27,6 +29,7 @@ decision.close()
 # In another process, with the original checkpoint offline
 loaded = DecisionModel.from_pretrained("compact")
 print(loaded("서울은 대한민국의 수도인가요?", lang="ko"))
+print(loaded.choose("Which city is in Japan?", ["Tokyo", "Lima", "Rome"]))
 ```
 
 You can also pass a Hugging Face ID or local directory as the first argument and omit the tokenizer. Choose a fresh output directory. Without `output_dir`, the result owns a temporary export. Call `decision.save_pretrained("my-model")` to keep it.
@@ -43,6 +46,21 @@ Automatic selection uses 96 bundled calibration questions in eight languages. It
 ### Which models can I use?
 
 The converter discovers the block stack by structure. There is no model-name or parameter-count cutoff. For ambiguous stacks, set `block_path` relative to `model.base_model`, for example `"decoder.layers"`. Hub and directory inputs use safetensors and disable remote code. The decoder must be reloadable with `AutoModel` and its tokenizer must distinguish the native answer pairs. Automatic selection requires differentiable next-token logits and one pass through each block. See [conversion details and tested checkpoints](docs/conversion.md).
+
+## Score, choose and deploy
+
+| Task | Call |
+| --- | --- |
+| Binary decision | `decision.binary(question)` |
+| One candidate's signed margin | `decision.score(question, candidate)` |
+| Highest-scoring candidate | `decision.choose(question, candidates)` |
+| All candidates, ranked | `decision.rank(question, candidates)` |
+
+Each distinct answer is checked once with the existing readout. List length can vary, and the signed score is uncalibrated. See the [candidate API and 20-question trial](docs/candidates.md).
+
+- [GPU calibration and block streaming](docs/streaming.md) explains `--device cuda:0,cuda:1 --stream` and memory use. Exported inference runs on CPU.
+- [Hugging Face Hub](docs/hub.md) covers uploading and reopening decision checkpoints. New repositories default to private visibility.
+- The [held-out evaluation protocol](experiments/transfer/PROTOCOL.md) compares full depth, a fixed fraction, random cuts and equal-cost adjacent depths.
 
 ## How many blocks are retained?
 

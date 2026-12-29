@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite the software version and the original models and datasets used in your experiment."
 title: "LLM2Decision"
-version: 0.2.0
+version: 0.3.0
 type: software
 authors:
   - name: "K0ykwon"

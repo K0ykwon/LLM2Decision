@@ -13,6 +13,7 @@ from tempfile import TemporaryDirectory
 from typing import Any
 
 from ._runtime.download import MODELS, download, verify
+from .candidates import CandidateMethods
 
 _IDS = {spec["repo"].lower(): key for key, spec in MODELS.items()}
 _PATH = str | os.PathLike[str]
@@ -31,7 +32,7 @@ def _require_runtime() -> None:
 
 
 def _reference_key(model):
-    """Use the original exact CPU recipe only for known reference checkpoints.
+    """Use the layer-major recipe only for known reference checkpoints.
 
     These keys are a fast path, never a model support list. All other sources
     go through structural discovery, including loaded Transformers objects.
@@ -67,7 +68,7 @@ def _reference_key(model):
     return _IDS.get(model.lower(), model if model in MODELS else None)
 
 
-def _reference_convert(model, key, destination, jobs, cache_dir):
+def _reference_convert(model, key, destination, jobs, cache_dir, device="cpu"):
     from ._runtime.export import export
 
     src = Path(model).expanduser()
@@ -82,11 +83,11 @@ def _reference_convert(model, key, destination, jobs, cache_dir):
     provenance = {"source": MODELS[key]["repo"], "revision": MODELS[key]["rev"]}
     with TemporaryDirectory(prefix="llm2decision-fit-") as work:
         fit = Path(work) / "fit"
-        _fit(key, src.resolve(), fit, jobs)
+        _fit(key, src.resolve(), fit, jobs, device=device)
         export(key, destination, fit, source_dir=src.resolve(), provenance=provenance)
 
 
-def _fit(key, source, folder, jobs):
+def _fit(key, source, folder, jobs, device="cpu"):
     # A fresh process isolates thread settings and releases full-model buffers
     # before the exported model is opened, even across repeated conversions.
     env = dict(
@@ -107,6 +108,8 @@ def _fit(key, source, folder, jobs):
         str(folder),
         "--jobs",
         str(jobs),
+        "--device",
+        str(device),
     ]
     proc = subprocess.run(command, env=env, stdout=subprocess.DEVNULL, check=False)
     if proc.returncode:
@@ -125,7 +128,7 @@ def _new_dir(directory: _PATH) -> Path:
     return path.resolve()
 
 
-class DecisionModel:
+class DecisionModel(CandidateMethods):
     """Load a physically truncated decoder and a binary readout from an export."""
 
     def __init__(self, directory: _PATH):
@@ -172,9 +175,68 @@ class DecisionModel:
             raise ValueError("Auto-selected depth and exported prefix disagree.")
 
     @classmethod
-    def from_pretrained(cls, directory: _PATH) -> DecisionModel:
-        """Open a portable export using installed code. No calibration or network access."""
+    def from_pretrained(
+        cls,
+        directory: _PATH,
+        *,
+        revision=None,
+        cache_dir=None,
+        token=None,
+        local_files_only=False,
+    ) -> DecisionModel:
+        """Open a local path or a namespace/model Hub identifier with installed code."""
+        if (
+            isinstance(directory, str)
+            and not Path(directory).expanduser().exists()
+            and directory.count("/") == 1
+            and not directory.startswith(("/", ".", "~"))
+        ):
+            return cls.from_hub(
+                directory,
+                revision=revision,
+                cache_dir=cache_dir,
+                token=token,
+                local_files_only=local_files_only,
+            )
         return cls(directory)
+
+    @classmethod
+    def from_hub(
+        cls,
+        repo_id: str,
+        *,
+        revision=None,
+        cache_dir=None,
+        token=None,
+        local_files_only=False,
+    ) -> DecisionModel:
+        """Download only the data needed by the installed decision runtime."""
+        from .hub import snapshot
+
+        return cls(
+            snapshot(
+                repo_id,
+                revision=revision,
+                cache_dir=cache_dir,
+                token=token,
+                local_files_only=local_files_only,
+            )
+        )
+
+    def push_to_hub(
+        self,
+        repo_id: str,
+        *,
+        private=True,
+        token=None,
+        commit_message="Upload decision checkpoint",
+    ):
+        """Create a Hub repository and upload the selected model and a model card."""
+        from .hub import push
+
+        return push(
+            self, repo_id, private=private, token=token, commit_message=commit_message
+        )
 
     def predict(self, question: str, lang: str = "en") -> dict[str, Any]:
         """Return a decision, native-language label, uncalibrated margin and model size."""
@@ -225,13 +287,17 @@ def convert(
     block_path: str | None = None,
     depth: int | None = None,
     revision: str | None = None,
+    device: str | None = None,
+    stream: bool = False,
 ) -> DecisionModel:
     """Cut a causal LM into a binary model, automatically choosing depth by default.
 
     Pass a Hugging Face model ID, local checkpoint, or an in-memory causal LM
     alongside its tokenizer. block_path names the stack relative to the base
     model. depth explicitly sets the retained block count and is labeled manual.
-    Without output_dir the result owns a private temporary export.
+    Set device for calibration (cpu, cuda:N or a comma-separated CUDA list).
+    With stream=True, keep the source on CPU and stage one decoder block at
+    a time. Without output_dir the result owns a private temporary export.
     """
     for name, value in (
         ("jobs", jobs),
@@ -248,22 +314,32 @@ def convert(
             )
         if tokenizer is None:
             raise TypeError("Pass tokenizer=... with a loaded causal LM.")
+    if not isinstance(stream, bool):
+        raise TypeError("stream must be a boolean.")
+    _require_runtime()
+    if device is not None:
+        from .streaming import _devices
+
+        # Validate the requested hardware before starting any downloads.
+        device = ",".join(str(d) for d in _devices(device, None))
     key = (
         _reference_key(model)
         if tokenizer is None
         and block_path is None
         and revision is None
         and depth is None
+        and (device is None or "," not in device)
         else None
     )
-    _require_runtime()
     temp = None
     if destination is None:
         temp = TemporaryDirectory(prefix="llm2decision-export-")
         destination = Path(temp.name) / "model"
     try:
         if key:
-            _reference_convert(model, key, destination, jobs, cache_dir)
+            _reference_convert(
+                model, key, destination, jobs, cache_dir, device=device or "cpu"
+            )
         else:
             from .hf import build
 
@@ -278,6 +354,8 @@ def convert(
                 block_path=block_path,
                 depth=depth,
                 revision=revision,
+                device=device,
+                stream=stream,
             )
         result = DecisionModel.from_pretrained(destination)
         result._temporary = temp

@@ -49,7 +49,7 @@ def find_blocks(model, block_path=None):
     )
 
 
-def truncate(model, path, depth):
+def truncate(model, path, depth, *, share_weights=False):
     """Return a separate prefix of the HF base, excluding the vocabulary projection."""
     from torch import nn
 
@@ -64,13 +64,23 @@ def truncate(model, path, depth):
         raise ValueError(
             "Cannot separate this model's vocabulary projection from its base."
         )
-    # Do not duplicate any dropped blocks. Use a new configuration and independent tensors.
+    # Copy only the prefix. In streaming mode the private module bindings
+    # share read-only parameter storage with the CPU source during export.
+    memo = {}
+    if share_weights:
+        for p in base.parameters():
+            if p.device.type != "cpu":
+                raise ValueError(
+                    "For streaming, start with a CPU model or checkpoint path."
+                )
+            memo[id(p)] = nn.Parameter(p.detach(), requires_grad=False)
     kept = (
         nn.Sequential(*list(blocks)[:depth])
         if isinstance(blocks, nn.Sequential)
         else nn.ModuleList(list(blocks)[:depth])
     )
-    prefix = copy.deepcopy(base, {id(blocks): copy.deepcopy(kept)})
+    memo[id(blocks)] = copy.deepcopy(kept, memo)
+    prefix = copy.deepcopy(base, memo)
     cfg = prefix.config
     cfg.num_hidden_layers = depth
     for field in ("n_layer", "num_layers", "n_layers", "decoder_layers"):
@@ -172,7 +182,17 @@ class HFDecision:
 
 
 def build(
-    model, tokenizer, destination, *, cache_dir, batch_size, block_path, depth, revision
+    model,
+    tokenizer,
+    destination,
+    *,
+    cache_dir,
+    batch_size,
+    block_path,
+    depth,
+    revision,
+    device=None,
+    stream=False,
 ):
     """Fit a fresh readout and save only a prefix, tokenizer and selected head."""
     import os
@@ -209,7 +229,12 @@ def build(
         raise ValueError(f"depth must be between 1 and {len(blocks) - 1}")
     if depth is None:
         policy, weights, biases, prompt = fit(
-            model, tokenizer, blocks, batch_size=batch_size
+            model,
+            tokenizer,
+            blocks,
+            batch_size=batch_size,
+            device=device,
+            stream=stream,
         )
         k = policy["selected"]
         if k is None:
@@ -217,21 +242,22 @@ def build(
                 "No supported transition. No export was created. "
                 + policy.get("reason", "")
             )
-        prefix = truncate(model, path, k)
+        prefix = truncate(model, path, k, share_weights=stream)
         w, b = weights[k - 1], biases[k - 1]
     else:
         k = depth
-        prefix = truncate(model, path, k)
+        prefix = truncate(model, path, k, share_weights=stream)
         policy, weights, biases, prompt = fit(
             prefix,
             tokenizer,
             prefix.get_submodule(path),
             batch_size=batch_size,
             original_depth=len(blocks),
+            device=device,
+            stream=stream,
         )
         w, b = weights[0], biases[0]
-    device = prefix.get_input_embeddings().weight.device
-    if device.type != "cpu":
+    if prefix.get_input_embeddings().weight.device.type != "cpu":
         prefix.to("cpu")
     info = {
         "backend": "transformers",
@@ -243,6 +269,7 @@ def build(
         "params": sum(t.numel() for t in prefix.parameters()) + w.size + b.size,
         "prompt": prompt,
     }
+    del model, blocks
     destination.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=destination.parent) as tmp:
         stage = Path(tmp) / "decision"
