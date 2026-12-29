@@ -1,0 +1,3266 @@
+[
+ {
+  "id": "number00-0",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number00",
+  "y": 0,
+  "q": {
+   "en": "Is 15 greater than 31?",
+   "zh": "15比31大吗？",
+   "ja": "15は31より大きいですか？",
+   "ko": "15가 31보다 큽니까?",
+   "es": "¿Es 15 mayor que 31?",
+   "fr": "Est-ce que 15 est plus grand que 31 ?",
+   "de": "Ist 15 größer als 31?",
+   "ru": "15 больше, чем 31?"
+  }
+ },
+ {
+  "id": "number00-1",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number00",
+  "y": 1,
+  "q": {
+   "en": "Is 31 greater than 15?",
+   "zh": "31比15大吗？",
+   "ja": "31は15より大きいですか？",
+   "ko": "31이 15보다 큽니까?",
+   "es": "¿Es 31 mayor que 15?",
+   "fr": "Est-ce que 31 est plus grand que 15 ?",
+   "de": "Ist 31 größer als 15?",
+   "ru": "31 больше, чем 15?"
+  }
+ },
+ {
+  "id": "capital00-0",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital00",
+  "y": 1,
+  "q": {
+   "en": "Is Washington, D.C. the capital of the United States?",
+   "zh": "华盛顿是美国的首都吗？",
+   "ja": "ワシントンD.C.はアメリカ合衆国の首都ですか？",
+   "ko": "미국의 수도는 워싱턴 D.C.입니까?",
+   "es": "¿Es Washington D. C. la capital de Estados Unidos?",
+   "fr": "Est-ce que Washington est la capitale des États-Unis ?",
+   "de": "Ist Washington, D.C. die Hauptstadt der USA?",
+   "ru": "Вашингтон — столица США?"
+  }
+ },
+ {
+  "id": "capital00-1",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital00",
+  "y": 0,
+  "q": {
+   "en": "Is Washington, D.C. the capital of Canada?",
+   "zh": "华盛顿是加拿大的首都吗？",
+   "ja": "ワシントンD.C.はカナダの首都ですか？",
+   "ko": "캐나다의 수도는 워싱턴 D.C.입니까?",
+   "es": "¿Es Washington D. C. la capital de Canadá?",
+   "fr": "Est-ce que Washington est la capitale du Canada ?",
+   "de": "Ist Washington, D.C. die Hauptstadt von Kanada?",
+   "ru": "Вашингтон — столица Канады?"
+  }
+ },
+ {
+  "id": "capital00-2",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital00",
+  "y": 0,
+  "q": {
+   "en": "Is Ottawa the capital of the United States?",
+   "zh": "渥太华是美国的首都吗？",
+   "ja": "オタワはアメリカ合衆国の首都ですか？",
+   "ko": "미국의 수도는 오타와입니까?",
+   "es": "¿Es Ottawa la capital de Estados Unidos?",
+   "fr": "Est-ce qu’Ottawa est la capitale des États-Unis ?",
+   "de": "Ist Ottawa die Hauptstadt der USA?",
+   "ru": "Оттава — столица США?"
+  }
+ },
+ {
+  "id": "capital00-3",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital00",
+  "y": 1,
+  "q": {
+   "en": "Is Ottawa the capital of Canada?",
+   "zh": "渥太华是加拿大的首都吗？",
+   "ja": "オタワはカナダの首都ですか？",
+   "ko": "캐나다의 수도는 오타와입니까?",
+   "es": "¿Es Ottawa la capital de Canadá?",
+   "fr": "Est-ce qu’Ottawa est la capitale du Canada ?",
+   "de": "Ist Ottawa die Hauptstadt von Kanada?",
+   "ru": "Оттава — столица Канады?"
+  }
+ },
+ {
+  "id": "animal00-0",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal00",
+  "y": 1,
+  "q": {
+   "en": "Are dogs mammals?",
+   "zh": "狗是哺乳动物吗？",
+   "ja": "イヌは哺乳類ですか？",
+   "ko": "개는 포유류입니까?",
+   "es": "¿Son los perros mamíferos?",
+   "fr": "Est-ce que les chiens sont des mammifères ?",
+   "de": "Sind Hunde Säugetiere?",
+   "ru": "Собаки — это млекопитающие?"
+  }
+ },
+ {
+  "id": "animal00-1",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal00",
+  "y": 0,
+  "q": {
+   "en": "Are dogs birds?",
+   "zh": "狗是鸟类吗？",
+   "ja": "イヌは鳥類ですか？",
+   "ko": "개는 조류입니까?",
+   "es": "¿Son los perros aves?",
+   "fr": "Est-ce que les chiens sont des oiseaux ?",
+   "de": "Sind Hunde Vögel?",
+   "ru": "Собаки — это птицы?"
+  }
+ },
+ {
+  "id": "number01-0",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number01",
+  "y": 1,
+  "q": {
+   "en": "Is 59 greater than 44?",
+   "zh": "59比44大吗？",
+   "ja": "59は44より大きいですか？",
+   "ko": "59가 44보다 큽니까?",
+   "es": "¿Es 59 mayor que 44?",
+   "fr": "Est-ce que 59 est plus grand que 44 ?",
+   "de": "Ist 59 größer als 44?",
+   "ru": "59 больше, чем 44?"
+  }
+ },
+ {
+  "id": "number01-1",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number01",
+  "y": 0,
+  "q": {
+   "en": "Is 44 greater than 59?",
+   "zh": "44比59大吗？",
+   "ja": "44は59より大きいですか？",
+   "ko": "44가 59보다 큽니까?",
+   "es": "¿Es 44 mayor que 59?",
+   "fr": "Est-ce que 44 est plus grand que 59 ?",
+   "de": "Ist 44 größer als 59?",
+   "ru": "44 больше, чем 59?"
+  }
+ },
+ {
+  "id": "capital01-0",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital01",
+  "y": 1,
+  "q": {
+   "en": "Is Beijing the capital of China?",
+   "zh": "北京是中国的首都吗？",
+   "ja": "北京は中国の首都ですか？",
+   "ko": "중국의 수도는 베이징입니까?",
+   "es": "¿Es Pekín la capital de China?",
+   "fr": "Est-ce que Pékin est la capitale de la Chine ?",
+   "de": "Ist Peking die Hauptstadt von China?",
+   "ru": "Пекин — столица Китая?"
+  }
+ },
+ {
+  "id": "capital01-1",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital01",
+  "y": 0,
+  "q": {
+   "en": "Is Beijing the capital of South Korea?",
+   "zh": "北京是韩国的首都吗？",
+   "ja": "北京は韓国の首都ですか？",
+   "ko": "대한민국의 수도는 베이징입니까?",
+   "es": "¿Es Pekín la capital de Corea del Sur?",
+   "fr": "Est-ce que Pékin est la capitale de la Corée du Sud ?",
+   "de": "Ist Peking die Hauptstadt von Südkorea?",
+   "ru": "Пекин — столица Южной Кореи?"
+  }
+ },
+ {
+  "id": "capital01-2",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital01",
+  "y": 0,
+  "q": {
+   "en": "Is Seoul the capital of China?",
+   "zh": "首尔是中国的首都吗？",
+   "ja": "ソウルは中国の首都ですか？",
+   "ko": "중국의 수도는 서울입니까?",
+   "es": "¿Es Seúl la capital de China?",
+   "fr": "Est-ce que Séoul est la capitale de la Chine ?",
+   "de": "Ist Seoul die Hauptstadt von China?",
+   "ru": "Сеул — столица Китая?"
+  }
+ },
+ {
+  "id": "capital01-3",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital01",
+  "y": 1,
+  "q": {
+   "en": "Is Seoul the capital of South Korea?",
+   "zh": "首尔是韩国的首都吗？",
+   "ja": "ソウルは韓国の首都ですか？",
+   "ko": "대한민국의 수도는 서울입니까?",
+   "es": "¿Es Seúl la capital de Corea del Sur?",
+   "fr": "Est-ce que Séoul est la capitale de la Corée du Sud ?",
+   "de": "Ist Seoul die Hauptstadt von Südkorea?",
+   "ru": "Сеул — столица Южной Кореи?"
+  }
+ },
+ {
+  "id": "animal01-0",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal01",
+  "y": 1,
+  "q": {
+   "en": "Are horses mammals?",
+   "zh": "马是哺乳动物吗？",
+   "ja": "ウマは哺乳類ですか？",
+   "ko": "말은 포유류입니까?",
+   "es": "¿Son los caballos mamíferos?",
+   "fr": "Est-ce que les chevaux sont des mammifères ?",
+   "de": "Sind Pferde Säugetiere?",
+   "ru": "Лошади — это млекопитающие?"
+  }
+ },
+ {
+  "id": "animal01-1",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal01",
+  "y": 0,
+  "q": {
+   "en": "Are horses reptiles?",
+   "zh": "马是爬行动物吗？",
+   "ja": "ウマは爬虫類ですか？",
+   "ko": "말은 파충류입니까?",
+   "es": "¿Son los caballos reptiles?",
+   "fr": "Est-ce que les chevaux sont des reptiles ?",
+   "de": "Sind Pferde Reptilien?",
+   "ru": "Лошади — это пресмыкающиеся?"
+  }
+ },
+ {
+  "id": "number02-0",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number02",
+  "y": 0,
+  "q": {
+   "en": "Is 79 greater than 88?",
+   "zh": "79比88大吗？",
+   "ja": "79は88より大きいですか？",
+   "ko": "79가 88보다 큽니까?",
+   "es": "¿Es 79 mayor que 88?",
+   "fr": "Est-ce que 79 est plus grand que 88 ?",
+   "de": "Ist 79 größer als 88?",
+   "ru": "79 больше, чем 88?"
+  }
+ },
+ {
+  "id": "number02-1",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number02",
+  "y": 1,
+  "q": {
+   "en": "Is 88 greater than 79?",
+   "zh": "88比79大吗？",
+   "ja": "88は79より大きいですか？",
+   "ko": "88이 79보다 큽니까?",
+   "es": "¿Es 88 mayor que 79?",
+   "fr": "Est-ce que 88 est plus grand que 79 ?",
+   "de": "Ist 88 größer als 79?",
+   "ru": "88 больше, чем 79?"
+  }
+ },
+ {
+  "id": "capital02-0",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital02",
+  "y": 1,
+  "q": {
+   "en": "Is London the capital of the United Kingdom?",
+   "zh": "伦敦是英国的首都吗？",
+   "ja": "ロンドンはイギリスの首都ですか？",
+   "ko": "영국의 수도는 런던입니까?",
+   "es": "¿Es Londres la capital del Reino Unido?",
+   "fr": "Est-ce que Londres est la capitale du Royaume-Uni ?",
+   "de": "Ist London die Hauptstadt des Vereinigten Königreichs?",
+   "ru": "Лондон — столица Великобритании?"
+  }
+ },
+ {
+  "id": "capital02-1",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital02",
+  "y": 0,
+  "q": {
+   "en": "Is London the capital of Ireland?",
+   "zh": "伦敦是爱尔兰的首都吗？",
+   "ja": "ロンドンはアイルランドの首都ですか？",
+   "ko": "아일랜드의 수도는 런던입니까?",
+   "es": "¿Es Londres la capital de Irlanda?",
+   "fr": "Est-ce que Londres est la capitale de l’Irlande ?",
+   "de": "Ist London die Hauptstadt von Irland?",
+   "ru": "Лондон — столица Ирландии?"
+  }
+ },
+ {
+  "id": "capital02-2",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital02",
+  "y": 0,
+  "q": {
+   "en": "Is Dublin the capital of the United Kingdom?",
+   "zh": "都柏林是英国的首都吗？",
+   "ja": "ダブリンはイギリスの首都ですか？",
+   "ko": "영국의 수도는 더블린입니까?",
+   "es": "¿Es Dublín la capital del Reino Unido?",
+   "fr": "Est-ce que Dublin est la capitale du Royaume-Uni ?",
+   "de": "Ist Dublin die Hauptstadt des Vereinigten Königreichs?",
+   "ru": "Дублин — столица Великобритании?"
+  }
+ },
+ {
+  "id": "capital02-3",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital02",
+  "y": 1,
+  "q": {
+   "en": "Is Dublin the capital of Ireland?",
+   "zh": "都柏林是爱尔兰的首都吗？",
+   "ja": "ダブリンはアイルランドの首都ですか？",
+   "ko": "아일랜드의 수도는 더블린입니까?",
+   "es": "¿Es Dublín la capital de Irlanda?",
+   "fr": "Est-ce que Dublin est la capitale de l’Irlande ?",
+   "de": "Ist Dublin die Hauptstadt von Irland?",
+   "ru": "Дублин — столица Ирландии?"
+  }
+ },
+ {
+  "id": "animal02-0",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal02",
+  "y": 1,
+  "q": {
+   "en": "Are cows mammals?",
+   "zh": "奶牛是哺乳动物吗？",
+   "ja": "ウシは哺乳類ですか？",
+   "ko": "소는 포유류입니까?",
+   "es": "¿Son las vacas mamíferos?",
+   "fr": "Est-ce que les vaches sont des mammifères ?",
+   "de": "Sind Kühe Säugetiere?",
+   "ru": "Коровы — это млекопитающие?"
+  }
+ },
+ {
+  "id": "animal02-1",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal02",
+  "y": 0,
+  "q": {
+   "en": "Are cows insects?",
+   "zh": "奶牛是昆虫吗？",
+   "ja": "ウシは昆虫ですか？",
+   "ko": "소는 곤충입니까?",
+   "es": "¿Son las vacas insectos?",
+   "fr": "Est-ce que les vaches sont des insectes ?",
+   "de": "Sind Kühe Insekten?",
+   "ru": "Коровы — это насекомые?"
+  }
+ },
+ {
+  "id": "number03-0",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number03",
+  "y": 0,
+  "q": {
+   "en": "Is 12 greater than 70?",
+   "zh": "12比70大吗？",
+   "ja": "12は70より大きいですか？",
+   "ko": "12가 70보다 큽니까?",
+   "es": "¿Es 12 mayor que 70?",
+   "fr": "Est-ce que 12 est plus grand que 70 ?",
+   "de": "Ist 12 größer als 70?",
+   "ru": "12 больше, чем 70?"
+  }
+ },
+ {
+  "id": "number03-1",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number03",
+  "y": 1,
+  "q": {
+   "en": "Is 70 greater than 12?",
+   "zh": "70比12大吗？",
+   "ja": "70は12より大きいですか？",
+   "ko": "70이 12보다 큽니까?",
+   "es": "¿Es 70 mayor que 12?",
+   "fr": "Est-ce que 70 est plus grand que 12 ?",
+   "de": "Ist 70 größer als 12?",
+   "ru": "70 больше, чем 12?"
+  }
+ },
+ {
+  "id": "capital03-0",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital03",
+  "y": 1,
+  "q": {
+   "en": "Is Madrid the capital of Spain?",
+   "zh": "马德里是西班牙的首都吗？",
+   "ja": "マドリードはスペインの首都ですか？",
+   "ko": "스페인의 수도는 마드리드입니까?",
+   "es": "¿Es Madrid la capital de España?",
+   "fr": "Est-ce que Madrid est la capitale de l’Espagne ?",
+   "de": "Ist Madrid die Hauptstadt von Spanien?",
+   "ru": "Мадрид — столица Испании?"
+  }
+ },
+ {
+  "id": "capital03-1",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital03",
+  "y": 0,
+  "q": {
+   "en": "Is Madrid the capital of Portugal?",
+   "zh": "马德里是葡萄牙的首都吗？",
+   "ja": "マドリードはポルトガルの首都ですか？",
+   "ko": "포르투갈의 수도는 마드리드입니까?",
+   "es": "¿Es Madrid la capital de Portugal?",
+   "fr": "Est-ce que Madrid est la capitale du Portugal ?",
+   "de": "Ist Madrid die Hauptstadt von Portugal?",
+   "ru": "Мадрид — столица Португалии?"
+  }
+ },
+ {
+  "id": "capital03-2",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital03",
+  "y": 0,
+  "q": {
+   "en": "Is Lisbon the capital of Spain?",
+   "zh": "里斯本是西班牙的首都吗？",
+   "ja": "リスボンはスペインの首都ですか？",
+   "ko": "스페인의 수도는 리스본입니까?",
+   "es": "¿Es Lisboa la capital de España?",
+   "fr": "Est-ce que Lisbonne est la capitale de l’Espagne ?",
+   "de": "Ist Lissabon die Hauptstadt von Spanien?",
+   "ru": "Лиссабон — столица Испании?"
+  }
+ },
+ {
+  "id": "capital03-3",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital03",
+  "y": 1,
+  "q": {
+   "en": "Is Lisbon the capital of Portugal?",
+   "zh": "里斯本是葡萄牙的首都吗？",
+   "ja": "リスボンはポルトガルの首都ですか？",
+   "ko": "포르투갈의 수도는 리스본입니까?",
+   "es": "¿Es Lisboa la capital de Portugal?",
+   "fr": "Est-ce que Lisbonne est la capitale du Portugal ?",
+   "de": "Ist Lissabon die Hauptstadt von Portugal?",
+   "ru": "Лиссабон — столица Португалии?"
+  }
+ },
+ {
+  "id": "animal03-0",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal03",
+  "y": 1,
+  "q": {
+   "en": "Are penguins birds?",
+   "zh": "企鹅是鸟类吗？",
+   "ja": "ペンギンは鳥類ですか？",
+   "ko": "펭귄은 조류입니까?",
+   "es": "¿Son los pingüinos aves?",
+   "fr": "Est-ce que les manchots sont des oiseaux ?",
+   "de": "Sind Pinguine Vögel?",
+   "ru": "Пингвины — это птицы?"
+  }
+ },
+ {
+  "id": "animal03-1",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal03",
+  "y": 0,
+  "q": {
+   "en": "Are penguins mammals?",
+   "zh": "企鹅是哺乳动物吗？",
+   "ja": "ペンギンは哺乳類ですか？",
+   "ko": "펭귄은 포유류입니까?",
+   "es": "¿Son los pingüinos mamíferos?",
+   "fr": "Est-ce que les manchots sont des mammifères ?",
+   "de": "Sind Pinguine Säugetiere?",
+   "ru": "Пингвины — это млекопитающие?"
+  }
+ },
+ {
+  "id": "number04-0",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number04",
+  "y": 1,
+  "q": {
+   "en": "Is 78 greater than 49?",
+   "zh": "78比49大吗？",
+   "ja": "78は49より大きいですか？",
+   "ko": "78이 49보다 큽니까?",
+   "es": "¿Es 78 mayor que 49?",
+   "fr": "Est-ce que 78 est plus grand que 49 ?",
+   "de": "Ist 78 größer als 49?",
+   "ru": "78 больше, чем 49?"
+  }
+ },
+ {
+  "id": "number04-1",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number04",
+  "y": 0,
+  "q": {
+   "en": "Is 49 greater than 78?",
+   "zh": "49比78大吗？",
+   "ja": "49は78より大きいですか？",
+   "ko": "49가 78보다 큽니까?",
+   "es": "¿Es 49 mayor que 78?",
+   "fr": "Est-ce que 49 est plus grand que 78 ?",
+   "de": "Ist 49 größer als 78?",
+   "ru": "49 больше, чем 78?"
+  }
+ },
+ {
+  "id": "capital04-0",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital04",
+  "y": 1,
+  "q": {
+   "en": "Is Berlin the capital of Germany?",
+   "zh": "柏林是德国的首都吗？",
+   "ja": "ベルリンはドイツの首都ですか？",
+   "ko": "독일의 수도는 베를린입니까?",
+   "es": "¿Es Berlín la capital de Alemania?",
+   "fr": "Est-ce que Berlin est la capitale de l’Allemagne ?",
+   "de": "Ist Berlin die Hauptstadt von Deutschland?",
+   "ru": "Берлин — столица Германии?"
+  }
+ },
+ {
+  "id": "capital04-1",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital04",
+  "y": 0,
+  "q": {
+   "en": "Is Berlin the capital of Austria?",
+   "zh": "柏林是奥地利的首都吗？",
+   "ja": "ベルリンはオーストリアの首都ですか？",
+   "ko": "오스트리아의 수도는 베를린입니까?",
+   "es": "¿Es Berlín la capital de Austria?",
+   "fr": "Est-ce que Berlin est la capitale de l’Autriche ?",
+   "de": "Ist Berlin die Hauptstadt von Österreich?",
+   "ru": "Берлин — столица Австрии?"
+  }
+ },
+ {
+  "id": "capital04-2",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital04",
+  "y": 0,
+  "q": {
+   "en": "Is Vienna the capital of Germany?",
+   "zh": "维也纳是德国的首都吗？",
+   "ja": "ウィーンはドイツの首都ですか？",
+   "ko": "독일의 수도는 빈입니까?",
+   "es": "¿Es Viena la capital de Alemania?",
+   "fr": "Est-ce que Vienne est la capitale de l’Allemagne ?",
+   "de": "Ist Wien die Hauptstadt von Deutschland?",
+   "ru": "Вена — столица Германии?"
+  }
+ },
+ {
+  "id": "capital04-3",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital04",
+  "y": 1,
+  "q": {
+   "en": "Is Vienna the capital of Austria?",
+   "zh": "维也纳是奥地利的首都吗？",
+   "ja": "ウィーンはオーストリアの首都ですか？",
+   "ko": "오스트리아의 수도는 빈입니까?",
+   "es": "¿Es Viena la capital de Austria?",
+   "fr": "Est-ce que Vienne est la capitale de l’Autriche ?",
+   "de": "Ist Wien die Hauptstadt von Österreich?",
+   "ru": "Вена — столица Австрии?"
+  }
+ },
+ {
+  "id": "animal04-0",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal04",
+  "y": 1,
+  "q": {
+   "en": "Are owls birds?",
+   "zh": "猫头鹰是鸟类吗？",
+   "ja": "フクロウは鳥類ですか？",
+   "ko": "올빼미는 조류입니까?",
+   "es": "¿Son los búhos aves?",
+   "fr": "Est-ce que les hiboux sont des oiseaux ?",
+   "de": "Sind Eulen Vögel?",
+   "ru": "Совы — это птицы?"
+  }
+ },
+ {
+  "id": "animal04-1",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal04",
+  "y": 0,
+  "q": {
+   "en": "Are owls fish?",
+   "zh": "猫头鹰是鱼类吗？",
+   "ja": "フクロウは魚類ですか？",
+   "ko": "올빼미는 어류입니까?",
+   "es": "¿Son los búhos peces?",
+   "fr": "Est-ce que les hiboux sont des poissons ?",
+   "de": "Sind Eulen Fische?",
+   "ru": "Совы — это рыбы?"
+  }
+ },
+ {
+  "id": "number05-0",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number05",
+  "y": 0,
+  "q": {
+   "en": "Is 23 greater than 52?",
+   "zh": "23比52大吗？",
+   "ja": "23は52より大きいですか？",
+   "ko": "23이 52보다 큽니까?",
+   "es": "¿Es 23 mayor que 52?",
+   "fr": "Est-ce que 23 est plus grand que 52 ?",
+   "de": "Ist 23 größer als 52?",
+   "ru": "23 больше, чем 52?"
+  }
+ },
+ {
+  "id": "number05-1",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number05",
+  "y": 1,
+  "q": {
+   "en": "Is 52 greater than 23?",
+   "zh": "52比23大吗？",
+   "ja": "52は23より大きいですか？",
+   "ko": "52가 23보다 큽니까?",
+   "es": "¿Es 52 mayor que 23?",
+   "fr": "Est-ce que 52 est plus grand que 23 ?",
+   "de": "Ist 52 größer als 23?",
+   "ru": "52 больше, чем 23?"
+  }
+ },
+ {
+  "id": "capital05-0",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital05",
+  "y": 1,
+  "q": {
+   "en": "Is Rome the capital of Italy?",
+   "zh": "罗马是意大利的首都吗？",
+   "ja": "ローマはイタリアの首都ですか？",
+   "ko": "이탈리아의 수도는 로마입니까?",
+   "es": "¿Es Roma la capital de Italia?",
+   "fr": "Est-ce que Rome est la capitale de l’Italie ?",
+   "de": "Ist Rom die Hauptstadt von Italien?",
+   "ru": "Рим — столица Италии?"
+  }
+ },
+ {
+  "id": "capital05-1",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital05",
+  "y": 0,
+  "q": {
+   "en": "Is Rome the capital of Greece?",
+   "zh": "罗马是希腊的首都吗？",
+   "ja": "ローマはギリシャの首都ですか？",
+   "ko": "그리스의 수도는 로마입니까?",
+   "es": "¿Es Roma la capital de Grecia?",
+   "fr": "Est-ce que Rome est la capitale de la Grèce ?",
+   "de": "Ist Rom die Hauptstadt von Griechenland?",
+   "ru": "Рим — столица Греции?"
+  }
+ },
+ {
+  "id": "capital05-2",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital05",
+  "y": 0,
+  "q": {
+   "en": "Is Athens the capital of Italy?",
+   "zh": "雅典是意大利的首都吗？",
+   "ja": "アテネはイタリアの首都ですか？",
+   "ko": "이탈리아의 수도는 아테네입니까?",
+   "es": "¿Es Atenas la capital de Italia?",
+   "fr": "Est-ce qu’Athènes est la capitale de l’Italie ?",
+   "de": "Ist Athen die Hauptstadt von Italien?",
+   "ru": "Афины — столица Италии?"
+  }
+ },
+ {
+  "id": "capital05-3",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital05",
+  "y": 1,
+  "q": {
+   "en": "Is Athens the capital of Greece?",
+   "zh": "雅典是希腊的首都吗？",
+   "ja": "アテネはギリシャの首都ですか？",
+   "ko": "그리스의 수도는 아테네입니까?",
+   "es": "¿Es Atenas la capital de Grecia?",
+   "fr": "Est-ce qu’Athènes est la capitale de la Grèce ?",
+   "de": "Ist Athen die Hauptstadt von Griechenland?",
+   "ru": "Афины — столица Греции?"
+  }
+ },
+ {
+  "id": "animal05-0",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal05",
+  "y": 1,
+  "q": {
+   "en": "Are sparrows birds?",
+   "zh": "麻雀是鸟类吗？",
+   "ja": "スズメは鳥類ですか？",
+   "ko": "참새는 조류입니까?",
+   "es": "¿Son los gorriones aves?",
+   "fr": "Est-ce que les moineaux sont des oiseaux ?",
+   "de": "Sind Spatzen Vögel?",
+   "ru": "Воробьи — это птицы?"
+  }
+ },
+ {
+  "id": "animal05-1",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal05",
+  "y": 0,
+  "q": {
+   "en": "Are sparrows reptiles?",
+   "zh": "麻雀是爬行动物吗？",
+   "ja": "スズメは爬虫類ですか？",
+   "ko": "참새는 파충류입니까?",
+   "es": "¿Son los gorriones reptiles?",
+   "fr": "Est-ce que les moineaux sont des reptiles ?",
+   "de": "Sind Spatzen Reptilien?",
+   "ru": "Воробьи — это пресмыкающиеся?"
+  }
+ },
+ {
+  "id": "number06-0",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number06",
+  "y": 0,
+  "q": {
+   "en": "Is 17 greater than 51?",
+   "zh": "17比51大吗？",
+   "ja": "17は51より大きいですか？",
+   "ko": "17이 51보다 큽니까?",
+   "es": "¿Es 17 mayor que 51?",
+   "fr": "Est-ce que 17 est plus grand que 51 ?",
+   "de": "Ist 17 größer als 51?",
+   "ru": "17 больше, чем 51?"
+  }
+ },
+ {
+  "id": "number06-1",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number06",
+  "y": 1,
+  "q": {
+   "en": "Is 51 greater than 17?",
+   "zh": "51比17大吗？",
+   "ja": "51は17より大きいですか？",
+   "ko": "51이 17보다 큽니까?",
+   "es": "¿Es 51 mayor que 17?",
+   "fr": "Est-ce que 51 est plus grand que 17 ?",
+   "de": "Ist 51 größer als 17?",
+   "ru": "51 больше, чем 17?"
+  }
+ },
+ {
+  "id": "capital06-0",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital06",
+  "y": 1,
+  "q": {
+   "en": "Is Cairo the capital of Egypt?",
+   "zh": "开罗是埃及的首都吗？",
+   "ja": "カイロはエジプトの首都ですか？",
+   "ko": "이집트의 수도는 카이로입니까?",
+   "es": "¿Es El Cairo la capital de Egipto?",
+   "fr": "Est-ce que Le Caire est la capitale de l’Égypte ?",
+   "de": "Ist Kairo die Hauptstadt von Ägypten?",
+   "ru": "Каир — столица Египта?"
+  }
+ },
+ {
+  "id": "capital06-1",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital06",
+  "y": 0,
+  "q": {
+   "en": "Is Cairo the capital of Brazil?",
+   "zh": "开罗是巴西的首都吗？",
+   "ja": "カイロはブラジルの首都ですか？",
+   "ko": "브라질의 수도는 카이로입니까?",
+   "es": "¿Es El Cairo la capital de Brasil?",
+   "fr": "Est-ce que Le Caire est la capitale du Brésil ?",
+   "de": "Ist Kairo die Hauptstadt von Brasilien?",
+   "ru": "Каир — столица Бразилии?"
+  }
+ },
+ {
+  "id": "capital06-2",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital06",
+  "y": 0,
+  "q": {
+   "en": "Is Brasília the capital of Egypt?",
+   "zh": "巴西利亚是埃及的首都吗？",
+   "ja": "ブラジリアはエジプトの首都ですか？",
+   "ko": "이집트의 수도는 브라질리아입니까?",
+   "es": "¿Es Brasilia la capital de Egipto?",
+   "fr": "Est-ce que Brasilia est la capitale de l’Égypte ?",
+   "de": "Ist Brasília die Hauptstadt von Ägypten?",
+   "ru": "Бразилиа — столица Египта?"
+  }
+ },
+ {
+  "id": "capital06-3",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital06",
+  "y": 1,
+  "q": {
+   "en": "Is Brasília the capital of Brazil?",
+   "zh": "巴西利亚是巴西的首都吗？",
+   "ja": "ブラジリアはブラジルの首都ですか？",
+   "ko": "브라질의 수도는 브라질리아입니까?",
+   "es": "¿Es Brasilia la capital de Brasil?",
+   "fr": "Est-ce que Brasilia est la capitale du Brésil ?",
+   "de": "Ist Brasília die Hauptstadt von Brasilien?",
+   "ru": "Бразилиа — столица Бразилии?"
+  }
+ },
+ {
+  "id": "animal06-0",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal06",
+  "y": 1,
+  "q": {
+   "en": "Are salmon fish?",
+   "zh": "鲑鱼是鱼类吗？",
+   "ja": "サケは魚類ですか？",
+   "ko": "연어는 어류입니까?",
+   "es": "¿Son los salmones peces?",
+   "fr": "Est-ce que les saumons sont des poissons ?",
+   "de": "Sind Lachse Fische?",
+   "ru": "Лососи — это рыбы?"
+  }
+ },
+ {
+  "id": "animal06-1",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal06",
+  "y": 0,
+  "q": {
+   "en": "Are salmon mammals?",
+   "zh": "鲑鱼是哺乳动物吗？",
+   "ja": "サケは哺乳類ですか？",
+   "ko": "연어는 포유류입니까?",
+   "es": "¿Son los salmones mamíferos?",
+   "fr": "Est-ce que les saumons sont des mammifères ?",
+   "de": "Sind Lachse Säugetiere?",
+   "ru": "Лососи — это млекопитающие?"
+  }
+ },
+ {
+  "id": "number07-0",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number07",
+  "y": 0,
+  "q": {
+   "en": "Is 19 greater than 41?",
+   "zh": "19比41大吗？",
+   "ja": "19は41より大きいですか？",
+   "ko": "19가 41보다 큽니까?",
+   "es": "¿Es 19 mayor que 41?",
+   "fr": "Est-ce que 19 est plus grand que 41 ?",
+   "de": "Ist 19 größer als 41?",
+   "ru": "19 больше, чем 41?"
+  }
+ },
+ {
+  "id": "number07-1",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number07",
+  "y": 1,
+  "q": {
+   "en": "Is 41 greater than 19?",
+   "zh": "41比19大吗？",
+   "ja": "41は19より大きいですか？",
+   "ko": "41이 19보다 큽니까?",
+   "es": "¿Es 41 mayor que 19?",
+   "fr": "Est-ce que 41 est plus grand que 19 ?",
+   "de": "Ist 41 größer als 19?",
+   "ru": "41 больше, чем 19?"
+  }
+ },
+ {
+  "id": "capital07-0",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital07",
+  "y": 1,
+  "q": {
+   "en": "Is Bangkok the capital of Thailand?",
+   "zh": "曼谷是泰国的首都吗？",
+   "ja": "バンコクはタイの首都ですか？",
+   "ko": "태국의 수도는 방콕입니까?",
+   "es": "¿Es Bangkok la capital de Tailandia?",
+   "fr": "Est-ce que Bangkok est la capitale de la Thaïlande ?",
+   "de": "Ist Bangkok die Hauptstadt von Thailand?",
+   "ru": "Бангкок — столица Таиланда?"
+  }
+ },
+ {
+  "id": "capital07-1",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital07",
+  "y": 0,
+  "q": {
+   "en": "Is Bangkok the capital of Vietnam?",
+   "zh": "曼谷是越南的首都吗？",
+   "ja": "バンコクはベトナムの首都ですか？",
+   "ko": "베트남의 수도는 방콕입니까?",
+   "es": "¿Es Bangkok la capital de Vietnam?",
+   "fr": "Est-ce que Bangkok est la capitale du Vietnam ?",
+   "de": "Ist Bangkok die Hauptstadt von Vietnam?",
+   "ru": "Бангкок — столица Вьетнама?"
+  }
+ },
+ {
+  "id": "capital07-2",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital07",
+  "y": 0,
+  "q": {
+   "en": "Is Hanoi the capital of Thailand?",
+   "zh": "河内是泰国的首都吗？",
+   "ja": "ハノイはタイの首都ですか？",
+   "ko": "태국의 수도는 하노이입니까?",
+   "es": "¿Es Hanói la capital de Tailandia?",
+   "fr": "Est-ce que Hanoï est la capitale de la Thaïlande ?",
+   "de": "Ist Hanoi die Hauptstadt von Thailand?",
+   "ru": "Ханой — столица Таиланда?"
+  }
+ },
+ {
+  "id": "capital07-3",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital07",
+  "y": 1,
+  "q": {
+   "en": "Is Hanoi the capital of Vietnam?",
+   "zh": "河内是越南的首都吗？",
+   "ja": "ハノイはベトナムの首都ですか？",
+   "ko": "베트남의 수도는 하노이입니까?",
+   "es": "¿Es Hanói la capital de Vietnam?",
+   "fr": "Est-ce que Hanoï est la capitale du Vietnam ?",
+   "de": "Ist Hanoi die Hauptstadt von Vietnam?",
+   "ru": "Ханой — столица Вьетнама?"
+  }
+ },
+ {
+  "id": "animal07-0",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal07",
+  "y": 1,
+  "q": {
+   "en": "Are sharks fish?",
+   "zh": "鲨鱼是鱼类吗？",
+   "ja": "サメは魚類ですか？",
+   "ko": "상어는 어류입니까?",
+   "es": "¿Son los tiburones peces?",
+   "fr": "Est-ce que les requins sont des poissons ?",
+   "de": "Sind Haie Fische?",
+   "ru": "Акулы — это рыбы?"
+  }
+ },
+ {
+  "id": "animal07-1",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal07",
+  "y": 0,
+  "q": {
+   "en": "Are sharks insects?",
+   "zh": "鲨鱼是昆虫吗？",
+   "ja": "サメは昆虫ですか？",
+   "ko": "상어는 곤충입니까?",
+   "es": "¿Son los tiburones insectos?",
+   "fr": "Est-ce que les requins sont des insectes ?",
+   "de": "Sind Haie Insekten?",
+   "ru": "Акулы — это насекомые?"
+  }
+ },
+ {
+  "id": "number08-0",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number08",
+  "y": 1,
+  "q": {
+   "en": "Is 62 greater than 43?",
+   "zh": "62比43大吗？",
+   "ja": "62は43より大きいですか？",
+   "ko": "62가 43보다 큽니까?",
+   "es": "¿Es 62 mayor que 43?",
+   "fr": "Est-ce que 62 est plus grand que 43 ?",
+   "de": "Ist 62 größer als 43?",
+   "ru": "62 больше, чем 43?"
+  }
+ },
+ {
+  "id": "number08-1",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number08",
+  "y": 0,
+  "q": {
+   "en": "Is 43 greater than 62?",
+   "zh": "43比62大吗？",
+   "ja": "43は62より大きいですか？",
+   "ko": "43이 62보다 큽니까?",
+   "es": "¿Es 43 mayor que 62?",
+   "fr": "Est-ce que 43 est plus grand que 62 ?",
+   "de": "Ist 43 größer als 62?",
+   "ru": "43 больше, чем 62?"
+  }
+ },
+ {
+  "id": "capital08-0",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital08",
+  "y": 1,
+  "q": {
+   "en": "Is New Delhi the capital of India?",
+   "zh": "新德里是印度的首都吗？",
+   "ja": "ニューデリーはインドの首都ですか？",
+   "ko": "인도의 수도는 뉴델리입니까?",
+   "es": "¿Es Nueva Delhi la capital de India?",
+   "fr": "Est-ce que New Delhi est la capitale de l’Inde ?",
+   "de": "Ist Neu-Delhi die Hauptstadt von Indien?",
+   "ru": "Нью-Дели — столица Индии?"
+  }
+ },
+ {
+  "id": "capital08-1",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital08",
+  "y": 0,
+  "q": {
+   "en": "Is New Delhi the capital of Pakistan?",
+   "zh": "新德里是巴基斯坦的首都吗？",
+   "ja": "ニューデリーはパキスタンの首都ですか？",
+   "ko": "파키스탄의 수도는 뉴델리입니까?",
+   "es": "¿Es Nueva Delhi la capital de Pakistán?",
+   "fr": "Est-ce que New Delhi est la capitale du Pakistan ?",
+   "de": "Ist Neu-Delhi die Hauptstadt von Pakistan?",
+   "ru": "Нью-Дели — столица Пакистана?"
+  }
+ },
+ {
+  "id": "capital08-2",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital08",
+  "y": 0,
+  "q": {
+   "en": "Is Islamabad the capital of India?",
+   "zh": "伊斯兰堡是印度的首都吗？",
+   "ja": "イスラマバードはインドの首都ですか？",
+   "ko": "인도의 수도는 이슬라마바드입니까?",
+   "es": "¿Es Islamabad la capital de India?",
+   "fr": "Est-ce qu’Islamabad est la capitale de l’Inde ?",
+   "de": "Ist Islamabad die Hauptstadt von Indien?",
+   "ru": "Исламабад — столица Индии?"
+  }
+ },
+ {
+  "id": "capital08-3",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital08",
+  "y": 1,
+  "q": {
+   "en": "Is Islamabad the capital of Pakistan?",
+   "zh": "伊斯兰堡是巴基斯坦的首都吗？",
+   "ja": "イスラマバードはパキスタンの首都ですか？",
+   "ko": "파키스탄의 수도는 이슬라마바드입니까?",
+   "es": "¿Es Islamabad la capital de Pakistán?",
+   "fr": "Est-ce qu’Islamabad est la capitale du Pakistan ?",
+   "de": "Ist Islamabad die Hauptstadt von Pakistan?",
+   "ru": "Исламабад — столица Пакистана?"
+  }
+ },
+ {
+  "id": "animal08-0",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal08",
+  "y": 1,
+  "q": {
+   "en": "Are turtles reptiles?",
+   "zh": "龟是爬行动物吗？",
+   "ja": "カメは爬虫類ですか？",
+   "ko": "거북이는 파충류입니까?",
+   "es": "¿Son las tortugas reptiles?",
+   "fr": "Est-ce que les tortues sont des reptiles ?",
+   "de": "Sind Schildkröten Reptilien?",
+   "ru": "Черепахи — это пресмыкающиеся?"
+  }
+ },
+ {
+  "id": "animal08-1",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal08",
+  "y": 0,
+  "q": {
+   "en": "Are turtles birds?",
+   "zh": "龟是鸟类吗？",
+   "ja": "カメは鳥類ですか？",
+   "ko": "거북이는 조류입니까?",
+   "es": "¿Son las tortugas aves?",
+   "fr": "Est-ce que les tortues sont des oiseaux ?",
+   "de": "Sind Schildkröten Vögel?",
+   "ru": "Черепахи — это птицы?"
+  }
+ },
+ {
+  "id": "number09-0",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number09",
+  "y": 1,
+  "q": {
+   "en": "Is 90 greater than 80?",
+   "zh": "90比80大吗？",
+   "ja": "90は80より大きいですか？",
+   "ko": "90이 80보다 큽니까?",
+   "es": "¿Es 90 mayor que 80?",
+   "fr": "Est-ce que 90 est plus grand que 80 ?",
+   "de": "Ist 90 größer als 80?",
+   "ru": "90 больше, чем 80?"
+  }
+ },
+ {
+  "id": "number09-1",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number09",
+  "y": 0,
+  "q": {
+   "en": "Is 80 greater than 90?",
+   "zh": "80比90大吗？",
+   "ja": "80は90より大きいですか？",
+   "ko": "80이 90보다 큽니까?",
+   "es": "¿Es 80 mayor que 90?",
+   "fr": "Est-ce que 80 est plus grand que 90 ?",
+   "de": "Ist 80 größer als 90?",
+   "ru": "80 больше, чем 90?"
+  }
+ },
+ {
+  "id": "capital09-0",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital09",
+  "y": 1,
+  "q": {
+   "en": "Is Moscow the capital of Russia?",
+   "zh": "莫斯科是俄罗斯的首都吗？",
+   "ja": "モスクワはロシアの首都ですか？",
+   "ko": "러시아의 수도는 모스크바입니까?",
+   "es": "¿Es Moscú la capital de Rusia?",
+   "fr": "Est-ce que Moscou est la capitale de la Russie ?",
+   "de": "Ist Moskau die Hauptstadt von Russland?",
+   "ru": "Москва — столица России?"
+  }
+ },
+ {
+  "id": "capital09-1",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital09",
+  "y": 0,
+  "q": {
+   "en": "Is Moscow the capital of Poland?",
+   "zh": "莫斯科是波兰的首都吗？",
+   "ja": "モスクワはポーランドの首都ですか？",
+   "ko": "폴란드의 수도는 모스크바입니까?",
+   "es": "¿Es Moscú la capital de Polonia?",
+   "fr": "Est-ce que Moscou est la capitale de la Pologne ?",
+   "de": "Ist Moskau die Hauptstadt von Polen?",
+   "ru": "Москва — столица Польши?"
+  }
+ },
+ {
+  "id": "capital09-2",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital09",
+  "y": 0,
+  "q": {
+   "en": "Is Warsaw the capital of Russia?",
+   "zh": "华沙是俄罗斯的首都吗？",
+   "ja": "ワルシャワはロシアの首都ですか？",
+   "ko": "러시아의 수도는 바르샤바입니까?",
+   "es": "¿Es Varsovia la capital de Rusia?",
+   "fr": "Est-ce que Varsovie est la capitale de la Russie ?",
+   "de": "Ist Warschau die Hauptstadt von Russland?",
+   "ru": "Варшава — столица России?"
+  }
+ },
+ {
+  "id": "capital09-3",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital09",
+  "y": 1,
+  "q": {
+   "en": "Is Warsaw the capital of Poland?",
+   "zh": "华沙是波兰的首都吗？",
+   "ja": "ワルシャワはポーランドの首都ですか？",
+   "ko": "폴란드의 수도는 바르샤바입니까?",
+   "es": "¿Es Varsovia la capital de Polonia?",
+   "fr": "Est-ce que Varsovie est la capitale de la Pologne ?",
+   "de": "Ist Warschau die Hauptstadt von Polen?",
+   "ru": "Варшава — столица Польши?"
+  }
+ },
+ {
+  "id": "animal09-0",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal09",
+  "y": 1,
+  "q": {
+   "en": "Are crocodiles reptiles?",
+   "zh": "鳄鱼是爬行动物吗？",
+   "ja": "ワニは爬虫類ですか？",
+   "ko": "악어는 파충류입니까?",
+   "es": "¿Son los cocodrilos reptiles?",
+   "fr": "Est-ce que les crocodiles sont des reptiles ?",
+   "de": "Sind Krokodile Reptilien?",
+   "ru": "Крокодилы — это пресмыкающиеся?"
+  }
+ },
+ {
+  "id": "animal09-1",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal09",
+  "y": 0,
+  "q": {
+   "en": "Are crocodiles fish?",
+   "zh": "鳄鱼是鱼类吗？",
+   "ja": "ワニは魚類ですか？",
+   "ko": "악어는 어류입니까?",
+   "es": "¿Son los cocodrilos peces?",
+   "fr": "Est-ce que les crocodiles sont des poissons ?",
+   "de": "Sind Krokodile Fische?",
+   "ru": "Крокодилы — это рыбы?"
+  }
+ },
+ {
+  "id": "number10-0",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number10",
+  "y": 1,
+  "q": {
+   "en": "Is 38 greater than 28?",
+   "zh": "38比28大吗？",
+   "ja": "38は28より大きいですか？",
+   "ko": "38이 28보다 큽니까?",
+   "es": "¿Es 38 mayor que 28?",
+   "fr": "Est-ce que 38 est plus grand que 28 ?",
+   "de": "Ist 38 größer als 28?",
+   "ru": "38 больше, чем 28?"
+  }
+ },
+ {
+  "id": "number10-1",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number10",
+  "y": 0,
+  "q": {
+   "en": "Is 28 greater than 38?",
+   "zh": "28比38大吗？",
+   "ja": "28は38より大きいですか？",
+   "ko": "28이 38보다 큽니까?",
+   "es": "¿Es 28 mayor que 38?",
+   "fr": "Est-ce que 28 est plus grand que 38 ?",
+   "de": "Ist 28 größer als 38?",
+   "ru": "28 больше, чем 38?"
+  }
+ },
+ {
+  "id": "capital10-0",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital10",
+  "y": 1,
+  "q": {
+   "en": "Is Helsinki the capital of Finland?",
+   "zh": "赫尔辛基是芬兰的首都吗？",
+   "ja": "ヘルシンキはフィンランドの首都ですか？",
+   "ko": "핀란드의 수도는 헬싱키입니까?",
+   "es": "¿Es Helsinki la capital de Finlandia?",
+   "fr": "Est-ce que Helsinki est la capitale de la Finlande ?",
+   "de": "Ist Helsinki die Hauptstadt von Finnland?",
+   "ru": "Хельсинки — столица Финляндии?"
+  }
+ },
+ {
+  "id": "capital10-1",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital10",
+  "y": 0,
+  "q": {
+   "en": "Is Helsinki the capital of Sweden?",
+   "zh": "赫尔辛基是瑞典的首都吗？",
+   "ja": "ヘルシンキはスウェーデンの首都ですか？",
+   "ko": "스웨덴의 수도는 헬싱키입니까?",
+   "es": "¿Es Helsinki la capital de Suecia?",
+   "fr": "Est-ce que Helsinki est la capitale de la Suède ?",
+   "de": "Ist Helsinki die Hauptstadt von Schweden?",
+   "ru": "Хельсинки — столица Швеции?"
+  }
+ },
+ {
+  "id": "capital10-2",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital10",
+  "y": 0,
+  "q": {
+   "en": "Is Stockholm the capital of Finland?",
+   "zh": "斯德哥尔摩是芬兰的首都吗？",
+   "ja": "ストックホルムはフィンランドの首都ですか？",
+   "ko": "핀란드의 수도는 스톡홀름입니까?",
+   "es": "¿Es Estocolmo la capital de Finlandia?",
+   "fr": "Est-ce que Stockholm est la capitale de la Finlande ?",
+   "de": "Ist Stockholm die Hauptstadt von Finnland?",
+   "ru": "Стокгольм — столица Финляндии?"
+  }
+ },
+ {
+  "id": "capital10-3",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital10",
+  "y": 1,
+  "q": {
+   "en": "Is Stockholm the capital of Sweden?",
+   "zh": "斯德哥尔摩是瑞典的首都吗？",
+   "ja": "ストックホルムはスウェーデンの首都ですか？",
+   "ko": "스웨덴의 수도는 스톡홀름입니까?",
+   "es": "¿Es Estocolmo la capital de Suecia?",
+   "fr": "Est-ce que Stockholm est la capitale de la Suède ?",
+   "de": "Ist Stockholm die Hauptstadt von Schweden?",
+   "ru": "Стокгольм — столица Швеции?"
+  }
+ },
+ {
+  "id": "animal10-0",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal10",
+  "y": 1,
+  "q": {
+   "en": "Are bees insects?",
+   "zh": "蜜蜂是昆虫吗？",
+   "ja": "ミツバチは昆虫ですか？",
+   "ko": "꿀벌은 곤충입니까?",
+   "es": "¿Son las abejas insectos?",
+   "fr": "Est-ce que les abeilles sont des insectes ?",
+   "de": "Sind Bienen Insekten?",
+   "ru": "Пчёлы — это насекомые?"
+  }
+ },
+ {
+  "id": "animal10-1",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal10",
+  "y": 0,
+  "q": {
+   "en": "Are bees birds?",
+   "zh": "蜜蜂是鸟类吗？",
+   "ja": "ミツバチは鳥類ですか？",
+   "ko": "꿀벌은 조류입니까?",
+   "es": "¿Son las abejas aves?",
+   "fr": "Est-ce que les abeilles sont des oiseaux ?",
+   "de": "Sind Bienen Vögel?",
+   "ru": "Пчёлы — это птицы?"
+  }
+ },
+ {
+  "id": "number11-0",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number11",
+  "y": 0,
+  "q": {
+   "en": "Is 14 greater than 91?",
+   "zh": "14比91大吗？",
+   "ja": "14は91より大きいですか？",
+   "ko": "14가 91보다 큽니까?",
+   "es": "¿Es 14 mayor que 91?",
+   "fr": "Est-ce que 14 est plus grand que 91 ?",
+   "de": "Ist 14 größer als 91?",
+   "ru": "14 больше, чем 91?"
+  }
+ },
+ {
+  "id": "number11-1",
+  "topic": "number",
+  "split": "fit",
+  "cluster": "number11",
+  "y": 1,
+  "q": {
+   "en": "Is 91 greater than 14?",
+   "zh": "91比14大吗？",
+   "ja": "91は14より大きいですか？",
+   "ko": "91이 14보다 큽니까?",
+   "es": "¿Es 91 mayor que 14?",
+   "fr": "Est-ce que 91 est plus grand que 14 ?",
+   "de": "Ist 91 größer als 14?",
+   "ru": "91 больше, чем 14?"
+  }
+ },
+ {
+  "id": "capital11-0",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital11",
+  "y": 1,
+  "q": {
+   "en": "Is Canberra the capital of Australia?",
+   "zh": "堪培拉是澳大利亚的首都吗？",
+   "ja": "キャンベラはオーストラリアの首都ですか？",
+   "ko": "호주의 수도는 캔버라입니까?",
+   "es": "¿Es Canberra la capital de Australia?",
+   "fr": "Est-ce que Canberra est la capitale de l’Australie ?",
+   "de": "Ist Canberra die Hauptstadt von Australien?",
+   "ru": "Канберра — столица Австралии?"
+  }
+ },
+ {
+  "id": "capital11-1",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital11",
+  "y": 0,
+  "q": {
+   "en": "Is Canberra the capital of New Zealand?",
+   "zh": "堪培拉是新西兰的首都吗？",
+   "ja": "キャンベラはニュージーランドの首都ですか？",
+   "ko": "뉴질랜드의 수도는 캔버라입니까?",
+   "es": "¿Es Canberra la capital de Nueva Zelanda?",
+   "fr": "Est-ce que Canberra est la capitale de la Nouvelle-Zélande ?",
+   "de": "Ist Canberra die Hauptstadt von Neuseeland?",
+   "ru": "Канберра — столица Новой Зеландии?"
+  }
+ },
+ {
+  "id": "capital11-2",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital11",
+  "y": 0,
+  "q": {
+   "en": "Is Wellington the capital of Australia?",
+   "zh": "惠灵顿是澳大利亚的首都吗？",
+   "ja": "ウェリントンはオーストラリアの首都ですか？",
+   "ko": "호주의 수도는 웰링턴입니까?",
+   "es": "¿Es Wellington la capital de Australia?",
+   "fr": "Est-ce que Wellington est la capitale de l’Australie ?",
+   "de": "Ist Wellington die Hauptstadt von Australien?",
+   "ru": "Веллингтон — столица Австралии?"
+  }
+ },
+ {
+  "id": "capital11-3",
+  "topic": "capital",
+  "split": "fit",
+  "cluster": "capital11",
+  "y": 1,
+  "q": {
+   "en": "Is Wellington the capital of New Zealand?",
+   "zh": "惠灵顿是新西兰的首都吗？",
+   "ja": "ウェリントンはニュージーランドの首都ですか？",
+   "ko": "뉴질랜드의 수도는 웰링턴입니까?",
+   "es": "¿Es Wellington la capital de Nueva Zelanda?",
+   "fr": "Est-ce que Wellington est la capitale de la Nouvelle-Zélande ?",
+   "de": "Ist Wellington die Hauptstadt von Neuseeland?",
+   "ru": "Веллингтон — столица Новой Зеландии?"
+  }
+ },
+ {
+  "id": "animal11-0",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal11",
+  "y": 1,
+  "q": {
+   "en": "Are butterflies insects?",
+   "zh": "蝴蝶是昆虫吗？",
+   "ja": "チョウは昆虫ですか？",
+   "ko": "나비는 곤충입니까?",
+   "es": "¿Son las mariposas insectos?",
+   "fr": "Est-ce que les papillons sont des insectes ?",
+   "de": "Sind Schmetterlinge Insekten?",
+   "ru": "Бабочки — это насекомые?"
+  }
+ },
+ {
+  "id": "animal11-1",
+  "topic": "animal",
+  "split": "fit",
+  "cluster": "animal11",
+  "y": 0,
+  "q": {
+   "en": "Are butterflies mammals?",
+   "zh": "蝴蝶是哺乳动物吗？",
+   "ja": "チョウは哺乳類ですか？",
+   "ko": "나비는 포유류입니까?",
+   "es": "¿Son las mariposas mamíferos?",
+   "fr": "Est-ce que les papillons sont des mammifères ?",
+   "de": "Sind Schmetterlinge Säugetiere?",
+   "ru": "Бабочки — это млекопитающие?"
+  }
+ },
+ {
+  "id": "number12-0",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number12",
+  "y": 1,
+  "q": {
+   "en": "Is 39 greater than 22?",
+   "zh": "39比22大吗？",
+   "ja": "39は22より大きいですか？",
+   "ko": "39가 22보다 큽니까?",
+   "es": "¿Es 39 mayor que 22?",
+   "fr": "Est-ce que 39 est plus grand que 22 ?",
+   "de": "Ist 39 größer als 22?",
+   "ru": "39 больше, чем 22?"
+  }
+ },
+ {
+  "id": "number12-1",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number12",
+  "y": 0,
+  "q": {
+   "en": "Is 22 greater than 39?",
+   "zh": "22比39大吗？",
+   "ja": "22は39より大きいですか？",
+   "ko": "22가 39보다 큽니까?",
+   "es": "¿Es 22 mayor que 39?",
+   "fr": "Est-ce que 22 est plus grand que 39 ?",
+   "de": "Ist 22 größer als 39?",
+   "ru": "22 больше, чем 39?"
+  }
+ },
+ {
+  "id": "capital12-0",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital12",
+  "y": 1,
+  "q": {
+   "en": "Is Buenos Aires the capital of Argentina?",
+   "zh": "布宜诺斯艾利斯是阿根廷的首都吗？",
+   "ja": "ブエノスアイレスはアルゼンチンの首都ですか？",
+   "ko": "아르헨티나의 수도는 부에노스아이레스입니까?",
+   "es": "¿Es Buenos Aires la capital de Argentina?",
+   "fr": "Est-ce que Buenos Aires est la capitale de l’Argentine ?",
+   "de": "Ist Buenos Aires die Hauptstadt von Argentinien?",
+   "ru": "Буэнос-Айрес — столица Аргентины?"
+  }
+ },
+ {
+  "id": "capital12-1",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital12",
+  "y": 0,
+  "q": {
+   "en": "Is Buenos Aires the capital of Chile?",
+   "zh": "布宜诺斯艾利斯是智利的首都吗？",
+   "ja": "ブエノスアイレスはチリの首都ですか？",
+   "ko": "칠레의 수도는 부에노스아이레스입니까?",
+   "es": "¿Es Buenos Aires la capital de Chile?",
+   "fr": "Est-ce que Buenos Aires est la capitale du Chili ?",
+   "de": "Ist Buenos Aires die Hauptstadt von Chile?",
+   "ru": "Буэнос-Айрес — столица Чили?"
+  }
+ },
+ {
+  "id": "capital12-2",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital12",
+  "y": 0,
+  "q": {
+   "en": "Is Santiago the capital of Argentina?",
+   "zh": "圣地亚哥是阿根廷的首都吗？",
+   "ja": "サンティアゴはアルゼンチンの首都ですか？",
+   "ko": "아르헨티나의 수도는 산티아고입니까?",
+   "es": "¿Es Santiago la capital de Argentina?",
+   "fr": "Est-ce que Santiago est la capitale de l’Argentine ?",
+   "de": "Ist Santiago die Hauptstadt von Argentinien?",
+   "ru": "Сантьяго — столица Аргентины?"
+  }
+ },
+ {
+  "id": "capital12-3",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital12",
+  "y": 1,
+  "q": {
+   "en": "Is Santiago the capital of Chile?",
+   "zh": "圣地亚哥是智利的首都吗？",
+   "ja": "サンティアゴはチリの首都ですか？",
+   "ko": "칠레의 수도는 산티아고입니까?",
+   "es": "¿Es Santiago la capital de Chile?",
+   "fr": "Est-ce que Santiago est la capitale du Chili ?",
+   "de": "Ist Santiago die Hauptstadt von Chile?",
+   "ru": "Сантьяго — столица Чили?"
+  }
+ },
+ {
+  "id": "animal12-0",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal12",
+  "y": 1,
+  "q": {
+   "en": "Are rabbits mammals?",
+   "zh": "兔子是哺乳动物吗？",
+   "ja": "ウサギは哺乳類ですか？",
+   "ko": "토끼는 포유류입니까?",
+   "es": "¿Son los conejos mamíferos?",
+   "fr": "Est-ce que les lapins sont des mammifères ?",
+   "de": "Sind Kaninchen Säugetiere?",
+   "ru": "Кролики — это млекопитающие?"
+  }
+ },
+ {
+  "id": "animal12-1",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal12",
+  "y": 0,
+  "q": {
+   "en": "Are rabbits birds?",
+   "zh": "兔子是鸟类吗？",
+   "ja": "ウサギは鳥類ですか？",
+   "ko": "토끼는 조류입니까?",
+   "es": "¿Son los conejos aves?",
+   "fr": "Est-ce que les lapins sont des oiseaux ?",
+   "de": "Sind Kaninchen Vögel?",
+   "ru": "Кролики — это птицы?"
+  }
+ },
+ {
+  "id": "number13-0",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number13",
+  "y": 0,
+  "q": {
+   "en": "Is 18 greater than 92?",
+   "zh": "18比92大吗？",
+   "ja": "18は92より大きいですか？",
+   "ko": "18이 92보다 큽니까?",
+   "es": "¿Es 18 mayor que 92?",
+   "fr": "Est-ce que 18 est plus grand que 92 ?",
+   "de": "Ist 18 größer als 92?",
+   "ru": "18 больше, чем 92?"
+  }
+ },
+ {
+  "id": "number13-1",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number13",
+  "y": 1,
+  "q": {
+   "en": "Is 92 greater than 18?",
+   "zh": "92比18大吗？",
+   "ja": "92は18より大きいですか？",
+   "ko": "92가 18보다 큽니까?",
+   "es": "¿Es 92 mayor que 18?",
+   "fr": "Est-ce que 92 est plus grand que 18 ?",
+   "de": "Ist 92 größer als 18?",
+   "ru": "92 больше, чем 18?"
+  }
+ },
+ {
+  "id": "capital13-0",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital13",
+  "y": 1,
+  "q": {
+   "en": "Is Lima the capital of Peru?",
+   "zh": "利马是秘鲁的首都吗？",
+   "ja": "リマはペルーの首都ですか？",
+   "ko": "페루의 수도는 리마입니까?",
+   "es": "¿Es Lima la capital de Perú?",
+   "fr": "Est-ce que Lima est la capitale du Pérou ?",
+   "de": "Ist Lima die Hauptstadt von Peru?",
+   "ru": "Лима — столица Перу?"
+  }
+ },
+ {
+  "id": "capital13-1",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital13",
+  "y": 0,
+  "q": {
+   "en": "Is Lima the capital of Colombia?",
+   "zh": "利马是哥伦比亚的首都吗？",
+   "ja": "リマはコロンビアの首都ですか？",
+   "ko": "콜롬비아의 수도는 리마입니까?",
+   "es": "¿Es Lima la capital de Colombia?",
+   "fr": "Est-ce que Lima est la capitale de la Colombie ?",
+   "de": "Ist Lima die Hauptstadt von Kolumbien?",
+   "ru": "Лима — столица Колумбии?"
+  }
+ },
+ {
+  "id": "capital13-2",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital13",
+  "y": 0,
+  "q": {
+   "en": "Is Bogotá the capital of Peru?",
+   "zh": "波哥大是秘鲁的首都吗？",
+   "ja": "ボゴタはペルーの首都ですか？",
+   "ko": "페루의 수도는 보고타입니까?",
+   "es": "¿Es Bogotá la capital de Perú?",
+   "fr": "Est-ce que Bogota est la capitale du Pérou ?",
+   "de": "Ist Bogotá die Hauptstadt von Peru?",
+   "ru": "Богота — столица Перу?"
+  }
+ },
+ {
+  "id": "capital13-3",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital13",
+  "y": 1,
+  "q": {
+   "en": "Is Bogotá the capital of Colombia?",
+   "zh": "波哥大是哥伦比亚的首都吗？",
+   "ja": "ボゴタはコロンビアの首都ですか？",
+   "ko": "콜롬비아의 수도는 보고타입니까?",
+   "es": "¿Es Bogotá la capital de Colombia?",
+   "fr": "Est-ce que Bogota est la capitale de la Colombie ?",
+   "de": "Ist Bogotá die Hauptstadt von Kolumbien?",
+   "ru": "Богота — столица Колумбии?"
+  }
+ },
+ {
+  "id": "animal13-0",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal13",
+  "y": 1,
+  "q": {
+   "en": "Are elephants mammals?",
+   "zh": "大象是哺乳动物吗？",
+   "ja": "ゾウは哺乳類ですか？",
+   "ko": "코끼리는 포유류입니까?",
+   "es": "¿Son los elefantes mamíferos?",
+   "fr": "Est-ce que les éléphants sont des mammifères ?",
+   "de": "Sind Elefanten Säugetiere?",
+   "ru": "Слоны — это млекопитающие?"
+  }
+ },
+ {
+  "id": "animal13-1",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal13",
+  "y": 0,
+  "q": {
+   "en": "Are elephants reptiles?",
+   "zh": "大象是爬行动物吗？",
+   "ja": "ゾウは爬虫類ですか？",
+   "ko": "코끼리는 파충류입니까?",
+   "es": "¿Son los elefantes reptiles?",
+   "fr": "Est-ce que les éléphants sont des reptiles ?",
+   "de": "Sind Elefanten Reptilien?",
+   "ru": "Слоны — это пресмыкающиеся?"
+  }
+ },
+ {
+  "id": "number14-0",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number14",
+  "y": 0,
+  "q": {
+   "en": "Is 56 greater than 96?",
+   "zh": "56比96大吗？",
+   "ja": "56は96より大きいですか？",
+   "ko": "56이 96보다 큽니까?",
+   "es": "¿Es 56 mayor que 96?",
+   "fr": "Est-ce que 56 est plus grand que 96 ?",
+   "de": "Ist 56 größer als 96?",
+   "ru": "56 больше, чем 96?"
+  }
+ },
+ {
+  "id": "number14-1",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number14",
+  "y": 1,
+  "q": {
+   "en": "Is 96 greater than 56?",
+   "zh": "96比56大吗？",
+   "ja": "96は56より大きいですか？",
+   "ko": "96이 56보다 큽니까?",
+   "es": "¿Es 96 mayor que 56?",
+   "fr": "Est-ce que 96 est plus grand que 56 ?",
+   "de": "Ist 96 größer als 56?",
+   "ru": "96 больше, чем 56?"
+  }
+ },
+ {
+  "id": "capital14-0",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital14",
+  "y": 1,
+  "q": {
+   "en": "Is Mexico City the capital of Mexico?",
+   "zh": "墨西哥城是墨西哥的首都吗？",
+   "ja": "メキシコシティはメキシコの首都ですか？",
+   "ko": "멕시코의 수도는 멕시코시티입니까?",
+   "es": "¿Es Ciudad de México la capital de México?",
+   "fr": "Est-ce que Mexico est la capitale du Mexique ?",
+   "de": "Ist Mexiko-Stadt die Hauptstadt von Mexiko?",
+   "ru": "Мехико — столица Мексики?"
+  }
+ },
+ {
+  "id": "capital14-1",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital14",
+  "y": 0,
+  "q": {
+   "en": "Is Mexico City the capital of Cuba?",
+   "zh": "墨西哥城是古巴的首都吗？",
+   "ja": "メキシコシティはキューバの首都ですか？",
+   "ko": "쿠바의 수도는 멕시코시티입니까?",
+   "es": "¿Es Ciudad de México la capital de Cuba?",
+   "fr": "Est-ce que Mexico est la capitale de Cuba ?",
+   "de": "Ist Mexiko-Stadt die Hauptstadt von Kuba?",
+   "ru": "Мехико — столица Кубы?"
+  }
+ },
+ {
+  "id": "capital14-2",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital14",
+  "y": 0,
+  "q": {
+   "en": "Is Havana the capital of Mexico?",
+   "zh": "哈瓦那是墨西哥的首都吗？",
+   "ja": "ハバナはメキシコの首都ですか？",
+   "ko": "멕시코의 수도는 아바나입니까?",
+   "es": "¿Es La Habana la capital de México?",
+   "fr": "Est-ce que La Havane est la capitale du Mexique ?",
+   "de": "Ist Havanna die Hauptstadt von Mexiko?",
+   "ru": "Гавана — столица Мексики?"
+  }
+ },
+ {
+  "id": "capital14-3",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital14",
+  "y": 1,
+  "q": {
+   "en": "Is Havana the capital of Cuba?",
+   "zh": "哈瓦那是古巴的首都吗？",
+   "ja": "ハバナはキューバの首都ですか？",
+   "ko": "쿠바의 수도는 아바나입니까?",
+   "es": "¿Es La Habana la capital de Cuba?",
+   "fr": "Est-ce que La Havane est la capitale de Cuba ?",
+   "de": "Ist Havanna die Hauptstadt von Kuba?",
+   "ru": "Гавана — столица Кубы?"
+  }
+ },
+ {
+  "id": "animal14-0",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal14",
+  "y": 1,
+  "q": {
+   "en": "Are dolphins mammals?",
+   "zh": "海豚是哺乳动物吗？",
+   "ja": "イルカは哺乳類ですか？",
+   "ko": "돌고래는 포유류입니까?",
+   "es": "¿Son los delfines mamíferos?",
+   "fr": "Est-ce que les dauphins sont des mammifères ?",
+   "de": "Sind Delfine Säugetiere?",
+   "ru": "Дельфины — это млекопитающие?"
+  }
+ },
+ {
+  "id": "animal14-1",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal14",
+  "y": 0,
+  "q": {
+   "en": "Are dolphins insects?",
+   "zh": "海豚是昆虫吗？",
+   "ja": "イルカは昆虫ですか？",
+   "ko": "돌고래는 곤충입니까?",
+   "es": "¿Son los delfines insectos?",
+   "fr": "Est-ce que les dauphins sont des insectes ?",
+   "de": "Sind Delfine Insekten?",
+   "ru": "Дельфины — это насекомые?"
+  }
+ },
+ {
+  "id": "number15-0",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number15",
+  "y": 0,
+  "q": {
+   "en": "Is 11 greater than 16?",
+   "zh": "11比16大吗？",
+   "ja": "11は16より大きいですか？",
+   "ko": "11이 16보다 큽니까?",
+   "es": "¿Es 11 mayor que 16?",
+   "fr": "Est-ce que 11 est plus grand que 16 ?",
+   "de": "Ist 11 größer als 16?",
+   "ru": "11 больше, чем 16?"
+  }
+ },
+ {
+  "id": "number15-1",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number15",
+  "y": 1,
+  "q": {
+   "en": "Is 16 greater than 11?",
+   "zh": "16比11大吗？",
+   "ja": "16は11より大きいですか？",
+   "ko": "16이 11보다 큽니까?",
+   "es": "¿Es 16 mayor que 11?",
+   "fr": "Est-ce que 16 est plus grand que 11 ?",
+   "de": "Ist 16 größer als 11?",
+   "ru": "16 больше, чем 11?"
+  }
+ },
+ {
+  "id": "capital15-0",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital15",
+  "y": 1,
+  "q": {
+   "en": "Is Kyiv the capital of Ukraine?",
+   "zh": "基辅是乌克兰的首都吗？",
+   "ja": "キーウはウクライナの首都ですか？",
+   "ko": "우크라이나의 수도는 키이우입니까?",
+   "es": "¿Es Kiev la capital de Ucrania?",
+   "fr": "Est-ce que Kyiv est la capitale de l’Ukraine ?",
+   "de": "Ist Kyjiw die Hauptstadt der Ukraine?",
+   "ru": "Киев — столица Украины?"
+  }
+ },
+ {
+  "id": "capital15-1",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital15",
+  "y": 0,
+  "q": {
+   "en": "Is Kyiv the capital of Romania?",
+   "zh": "基辅是罗马尼亚的首都吗？",
+   "ja": "キーウはルーマニアの首都ですか？",
+   "ko": "루마니아의 수도는 키이우입니까?",
+   "es": "¿Es Kiev la capital de Rumanía?",
+   "fr": "Est-ce que Kyiv est la capitale de la Roumanie ?",
+   "de": "Ist Kyjiw die Hauptstadt von Rumänien?",
+   "ru": "Киев — столица Румынии?"
+  }
+ },
+ {
+  "id": "capital15-2",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital15",
+  "y": 0,
+  "q": {
+   "en": "Is Bucharest the capital of Ukraine?",
+   "zh": "布加勒斯特是乌克兰的首都吗？",
+   "ja": "ブカレストはウクライナの首都ですか？",
+   "ko": "우크라이나의 수도는 부쿠레슈티입니까?",
+   "es": "¿Es Bucarest la capital de Ucrania?",
+   "fr": "Est-ce que Bucarest est la capitale de l’Ukraine ?",
+   "de": "Ist Bukarest die Hauptstadt der Ukraine?",
+   "ru": "Бухарест — столица Украины?"
+  }
+ },
+ {
+  "id": "capital15-3",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital15",
+  "y": 1,
+  "q": {
+   "en": "Is Bucharest the capital of Romania?",
+   "zh": "布加勒斯特是罗马尼亚的首都吗？",
+   "ja": "ブカレストはルーマニアの首都ですか？",
+   "ko": "루마니아의 수도는 부쿠레슈티입니까?",
+   "es": "¿Es Bucarest la capital de Rumanía?",
+   "fr": "Est-ce que Bucarest est la capitale de la Roumanie ?",
+   "de": "Ist Bukarest die Hauptstadt von Rumänien?",
+   "ru": "Бухарест — столица Румынии?"
+  }
+ },
+ {
+  "id": "animal15-0",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal15",
+  "y": 1,
+  "q": {
+   "en": "Are ducks birds?",
+   "zh": "鸭子是鸟类吗？",
+   "ja": "アヒルは鳥類ですか？",
+   "ko": "오리는 조류입니까?",
+   "es": "¿Son los patos aves?",
+   "fr": "Est-ce que les canards sont des oiseaux ?",
+   "de": "Sind Enten Vögel?",
+   "ru": "Утки — это птицы?"
+  }
+ },
+ {
+  "id": "animal15-1",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal15",
+  "y": 0,
+  "q": {
+   "en": "Are ducks mammals?",
+   "zh": "鸭子是哺乳动物吗？",
+   "ja": "アヒルは哺乳類ですか？",
+   "ko": "오리는 포유류입니까?",
+   "es": "¿Son los patos mamíferos?",
+   "fr": "Est-ce que les canards sont des mammifères ?",
+   "de": "Sind Enten Säugetiere?",
+   "ru": "Утки — это млекопитающие?"
+  }
+ },
+ {
+  "id": "number16-0",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number16",
+  "y": 1,
+  "q": {
+   "en": "Is 47 greater than 10?",
+   "zh": "47比10大吗？",
+   "ja": "47は10より大きいですか？",
+   "ko": "47이 10보다 큽니까?",
+   "es": "¿Es 47 mayor que 10?",
+   "fr": "Est-ce que 47 est plus grand que 10 ?",
+   "de": "Ist 47 größer als 10?",
+   "ru": "47 больше, чем 10?"
+  }
+ },
+ {
+  "id": "number16-1",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number16",
+  "y": 0,
+  "q": {
+   "en": "Is 10 greater than 47?",
+   "zh": "10比47大吗？",
+   "ja": "10は47より大きいですか？",
+   "ko": "10이 47보다 큽니까?",
+   "es": "¿Es 10 mayor que 47?",
+   "fr": "Est-ce que 10 est plus grand que 47 ?",
+   "de": "Ist 10 größer als 47?",
+   "ru": "10 больше, чем 47?"
+  }
+ },
+ {
+  "id": "capital16-0",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital16",
+  "y": 1,
+  "q": {
+   "en": "Is Oslo the capital of Norway?",
+   "zh": "奥斯陆是挪威的首都吗？",
+   "ja": "オスロはノルウェーの首都ですか？",
+   "ko": "노르웨이의 수도는 오슬로입니까?",
+   "es": "¿Es Oslo la capital de Noruega?",
+   "fr": "Est-ce qu’Oslo est la capitale de la Norvège ?",
+   "de": "Ist Oslo die Hauptstadt von Norwegen?",
+   "ru": "Осло — столица Норвегии?"
+  }
+ },
+ {
+  "id": "capital16-1",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital16",
+  "y": 0,
+  "q": {
+   "en": "Is Oslo the capital of Denmark?",
+   "zh": "奥斯陆是丹麦的首都吗？",
+   "ja": "オスロはデンマークの首都ですか？",
+   "ko": "덴마크의 수도는 오슬로입니까?",
+   "es": "¿Es Oslo la capital de Dinamarca?",
+   "fr": "Est-ce qu’Oslo est la capitale du Danemark ?",
+   "de": "Ist Oslo die Hauptstadt von Dänemark?",
+   "ru": "Осло — столица Дании?"
+  }
+ },
+ {
+  "id": "capital16-2",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital16",
+  "y": 0,
+  "q": {
+   "en": "Is Copenhagen the capital of Norway?",
+   "zh": "哥本哈根是挪威的首都吗？",
+   "ja": "コペンハーゲンはノルウェーの首都ですか？",
+   "ko": "노르웨이의 수도는 코펜하겐입니까?",
+   "es": "¿Es Copenhague la capital de Noruega?",
+   "fr": "Est-ce que Copenhague est la capitale de la Norvège ?",
+   "de": "Ist Kopenhagen die Hauptstadt von Norwegen?",
+   "ru": "Копенгаген — столица Норвегии?"
+  }
+ },
+ {
+  "id": "capital16-3",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital16",
+  "y": 1,
+  "q": {
+   "en": "Is Copenhagen the capital of Denmark?",
+   "zh": "哥本哈根是丹麦的首都吗？",
+   "ja": "コペンハーゲンはデンマークの首都ですか？",
+   "ko": "덴마크의 수도는 코펜하겐입니까?",
+   "es": "¿Es Copenhague la capital de Dinamarca?",
+   "fr": "Est-ce que Copenhague est la capitale du Danemark ?",
+   "de": "Ist Kopenhagen die Hauptstadt von Dänemark?",
+   "ru": "Копенгаген — столица Дании?"
+  }
+ },
+ {
+  "id": "animal16-0",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal16",
+  "y": 1,
+  "q": {
+   "en": "Are chickens birds?",
+   "zh": "鸡是鸟类吗？",
+   "ja": "ニワトリは鳥類ですか？",
+   "ko": "닭은 조류입니까?",
+   "es": "¿Son las gallinas aves?",
+   "fr": "Est-ce que les poules sont des oiseaux ?",
+   "de": "Sind Hühner Vögel?",
+   "ru": "Куры — это птицы?"
+  }
+ },
+ {
+  "id": "animal16-1",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal16",
+  "y": 0,
+  "q": {
+   "en": "Are chickens fish?",
+   "zh": "鸡是鱼类吗？",
+   "ja": "ニワトリは魚類ですか？",
+   "ko": "닭은 어류입니까?",
+   "es": "¿Son las gallinas peces?",
+   "fr": "Est-ce que les poules sont des poissons ?",
+   "de": "Sind Hühner Fische?",
+   "ru": "Куры — это рыбы?"
+  }
+ },
+ {
+  "id": "number17-0",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number17",
+  "y": 0,
+  "q": {
+   "en": "Is 27 greater than 65?",
+   "zh": "27比65大吗？",
+   "ja": "27は65より大きいですか？",
+   "ko": "27이 65보다 큽니까?",
+   "es": "¿Es 27 mayor que 65?",
+   "fr": "Est-ce que 27 est plus grand que 65 ?",
+   "de": "Ist 27 größer als 65?",
+   "ru": "27 больше, чем 65?"
+  }
+ },
+ {
+  "id": "number17-1",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number17",
+  "y": 1,
+  "q": {
+   "en": "Is 65 greater than 27?",
+   "zh": "65比27大吗？",
+   "ja": "65は27より大きいですか？",
+   "ko": "65가 27보다 큽니까?",
+   "es": "¿Es 65 mayor que 27?",
+   "fr": "Est-ce que 65 est plus grand que 27 ?",
+   "de": "Ist 65 größer als 27?",
+   "ru": "65 больше, чем 27?"
+  }
+ },
+ {
+  "id": "capital17-0",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital17",
+  "y": 1,
+  "q": {
+   "en": "Is Budapest the capital of Hungary?",
+   "zh": "布达佩斯是匈牙利的首都吗？",
+   "ja": "ブダペストはハンガリーの首都ですか？",
+   "ko": "헝가리의 수도는 부다페스트입니까?",
+   "es": "¿Es Budapest la capital de Hungría?",
+   "fr": "Est-ce que Budapest est la capitale de la Hongrie ?",
+   "de": "Ist Budapest die Hauptstadt von Ungarn?",
+   "ru": "Будапешт — столица Венгрии?"
+  }
+ },
+ {
+  "id": "capital17-1",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital17",
+  "y": 0,
+  "q": {
+   "en": "Is Budapest the capital of Czechia?",
+   "zh": "布达佩斯是捷克的首都吗？",
+   "ja": "ブダペストはチェコの首都ですか？",
+   "ko": "체코의 수도는 부다페스트입니까?",
+   "es": "¿Es Budapest la capital de Chequia?",
+   "fr": "Est-ce que Budapest est la capitale de la Tchéquie ?",
+   "de": "Ist Budapest die Hauptstadt von Tschechien?",
+   "ru": "Будапешт — столица Чехии?"
+  }
+ },
+ {
+  "id": "capital17-2",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital17",
+  "y": 0,
+  "q": {
+   "en": "Is Prague the capital of Hungary?",
+   "zh": "布拉格是匈牙利的首都吗？",
+   "ja": "プラハはハンガリーの首都ですか？",
+   "ko": "헝가리의 수도는 프라하입니까?",
+   "es": "¿Es Praga la capital de Hungría?",
+   "fr": "Est-ce que Prague est la capitale de la Hongrie ?",
+   "de": "Ist Prag die Hauptstadt von Ungarn?",
+   "ru": "Прага — столица Венгрии?"
+  }
+ },
+ {
+  "id": "capital17-3",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital17",
+  "y": 1,
+  "q": {
+   "en": "Is Prague the capital of Czechia?",
+   "zh": "布拉格是捷克的首都吗？",
+   "ja": "プラハはチェコの首都ですか？",
+   "ko": "체코의 수도는 프라하입니까?",
+   "es": "¿Es Praga la capital de Chequia?",
+   "fr": "Est-ce que Prague est la capitale de la Tchéquie ?",
+   "de": "Ist Prag die Hauptstadt von Tschechien?",
+   "ru": "Прага — столица Чехии?"
+  }
+ },
+ {
+  "id": "animal17-0",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal17",
+  "y": 1,
+  "q": {
+   "en": "Are ostriches birds?",
+   "zh": "鸵鸟是鸟类吗？",
+   "ja": "ダチョウは鳥類ですか？",
+   "ko": "타조는 조류입니까?",
+   "es": "¿Son los avestruces aves?",
+   "fr": "Est-ce que les autruches sont des oiseaux ?",
+   "de": "Sind Strauße Vögel?",
+   "ru": "Страусы — это птицы?"
+  }
+ },
+ {
+  "id": "animal17-1",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal17",
+  "y": 0,
+  "q": {
+   "en": "Are ostriches reptiles?",
+   "zh": "鸵鸟是爬行动物吗？",
+   "ja": "ダチョウは爬虫類ですか？",
+   "ko": "타조는 파충류입니까?",
+   "es": "¿Son los avestruces reptiles?",
+   "fr": "Est-ce que les autruches sont des reptiles ?",
+   "de": "Sind Strauße Reptilien?",
+   "ru": "Страусы — это пресмыкающиеся?"
+  }
+ },
+ {
+  "id": "number18-0",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number18",
+  "y": 0,
+  "q": {
+   "en": "Is 13 greater than 89?",
+   "zh": "13比89大吗？",
+   "ja": "13は89より大きいですか？",
+   "ko": "13이 89보다 큽니까?",
+   "es": "¿Es 13 mayor que 89?",
+   "fr": "Est-ce que 13 est plus grand que 89 ?",
+   "de": "Ist 13 größer als 89?",
+   "ru": "13 больше, чем 89?"
+  }
+ },
+ {
+  "id": "number18-1",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number18",
+  "y": 1,
+  "q": {
+   "en": "Is 89 greater than 13?",
+   "zh": "89比13大吗？",
+   "ja": "89は13より大きいですか？",
+   "ko": "89가 13보다 큽니까?",
+   "es": "¿Es 89 mayor que 13?",
+   "fr": "Est-ce que 89 est plus grand que 13 ?",
+   "de": "Ist 89 größer als 13?",
+   "ru": "89 больше, чем 13?"
+  }
+ },
+ {
+  "id": "capital18-0",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital18",
+  "y": 1,
+  "q": {
+   "en": "Is Ankara the capital of Turkey?",
+   "zh": "安卡拉是土耳其的首都吗？",
+   "ja": "アンカラはトルコの首都ですか？",
+   "ko": "튀르키예의 수도는 앙카라입니까?",
+   "es": "¿Es Ankara la capital de Turquía?",
+   "fr": "Est-ce qu’Ankara est la capitale de la Turquie ?",
+   "de": "Ist Ankara die Hauptstadt der Türkei?",
+   "ru": "Анкара — столица Турции?"
+  }
+ },
+ {
+  "id": "capital18-1",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital18",
+  "y": 0,
+  "q": {
+   "en": "Is Ankara the capital of Iran?",
+   "zh": "安卡拉是伊朗的首都吗？",
+   "ja": "アンカラはイランの首都ですか？",
+   "ko": "이란의 수도는 앙카라입니까?",
+   "es": "¿Es Ankara la capital de Irán?",
+   "fr": "Est-ce qu’Ankara est la capitale de l’Iran ?",
+   "de": "Ist Ankara die Hauptstadt des Iran?",
+   "ru": "Анкара — столица Ирана?"
+  }
+ },
+ {
+  "id": "capital18-2",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital18",
+  "y": 0,
+  "q": {
+   "en": "Is Tehran the capital of Turkey?",
+   "zh": "德黑兰是土耳其的首都吗？",
+   "ja": "テヘランはトルコの首都ですか？",
+   "ko": "튀르키예의 수도는 테헤란입니까?",
+   "es": "¿Es Teherán la capital de Turquía?",
+   "fr": "Est-ce que Téhéran est la capitale de la Turquie ?",
+   "de": "Ist Teheran die Hauptstadt der Türkei?",
+   "ru": "Тегеран — столица Турции?"
+  }
+ },
+ {
+  "id": "capital18-3",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital18",
+  "y": 1,
+  "q": {
+   "en": "Is Tehran the capital of Iran?",
+   "zh": "德黑兰是伊朗的首都吗？",
+   "ja": "テヘランはイランの首都ですか？",
+   "ko": "이란의 수도는 테헤란입니까?",
+   "es": "¿Es Teherán la capital de Irán?",
+   "fr": "Est-ce que Téhéran est la capitale de l’Iran ?",
+   "de": "Ist Teheran die Hauptstadt des Iran?",
+   "ru": "Тегеран — столица Ирана?"
+  }
+ },
+ {
+  "id": "animal18-0",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal18",
+  "y": 1,
+  "q": {
+   "en": "Are carp fish?",
+   "zh": "鲤鱼是鱼类吗？",
+   "ja": "コイは魚類ですか？",
+   "ko": "잉어는 어류입니까?",
+   "es": "¿Son las carpas peces?",
+   "fr": "Est-ce que les carpes sont des poissons ?",
+   "de": "Sind Karpfen Fische?",
+   "ru": "Карпы — это рыбы?"
+  }
+ },
+ {
+  "id": "animal18-1",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal18",
+  "y": 0,
+  "q": {
+   "en": "Are carp mammals?",
+   "zh": "鲤鱼是哺乳动物吗？",
+   "ja": "コイは哺乳類ですか？",
+   "ko": "잉어는 포유류입니까?",
+   "es": "¿Son las carpas mamíferos?",
+   "fr": "Est-ce que les carpes sont des mammifères ?",
+   "de": "Sind Karpfen Säugetiere?",
+   "ru": "Карпы — это млекопитающие?"
+  }
+ },
+ {
+  "id": "number19-0",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number19",
+  "y": 0,
+  "q": {
+   "en": "Is 81 greater than 93?",
+   "zh": "81比93大吗？",
+   "ja": "81は93より大きいですか？",
+   "ko": "81이 93보다 큽니까?",
+   "es": "¿Es 81 mayor que 93?",
+   "fr": "Est-ce que 81 est plus grand que 93 ?",
+   "de": "Ist 81 größer als 93?",
+   "ru": "81 больше, чем 93?"
+  }
+ },
+ {
+  "id": "number19-1",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number19",
+  "y": 1,
+  "q": {
+   "en": "Is 93 greater than 81?",
+   "zh": "93比81大吗？",
+   "ja": "93は81より大きいですか？",
+   "ko": "93이 81보다 큽니까?",
+   "es": "¿Es 93 mayor que 81?",
+   "fr": "Est-ce que 93 est plus grand que 81 ?",
+   "de": "Ist 93 größer als 81?",
+   "ru": "93 больше, чем 81?"
+  }
+ },
+ {
+  "id": "capital19-0",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital19",
+  "y": 1,
+  "q": {
+   "en": "Is Riyadh the capital of Saudi Arabia?",
+   "zh": "利雅得是沙特阿拉伯的首都吗？",
+   "ja": "リヤドはサウジアラビアの首都ですか？",
+   "ko": "사우디아라비아의 수도는 리야드입니까?",
+   "es": "¿Es Riad la capital de Arabia Saudita?",
+   "fr": "Est-ce que Riyad est la capitale de l’Arabie saoudite ?",
+   "de": "Ist Riad die Hauptstadt von Saudi-Arabien?",
+   "ru": "Эр-Рияд — столица Саудовской Аравии?"
+  }
+ },
+ {
+  "id": "capital19-1",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital19",
+  "y": 0,
+  "q": {
+   "en": "Is Riyadh the capital of Iraq?",
+   "zh": "利雅得是伊拉克的首都吗？",
+   "ja": "リヤドはイラクの首都ですか？",
+   "ko": "이라크의 수도는 리야드입니까?",
+   "es": "¿Es Riad la capital de Irak?",
+   "fr": "Est-ce que Riyad est la capitale de l’Irak ?",
+   "de": "Ist Riad die Hauptstadt des Irak?",
+   "ru": "Эр-Рияд — столица Ирака?"
+  }
+ },
+ {
+  "id": "capital19-2",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital19",
+  "y": 0,
+  "q": {
+   "en": "Is Baghdad the capital of Saudi Arabia?",
+   "zh": "巴格达是沙特阿拉伯的首都吗？",
+   "ja": "バグダッドはサウジアラビアの首都ですか？",
+   "ko": "사우디아라비아의 수도는 바그다드입니까?",
+   "es": "¿Es Bagdad la capital de Arabia Saudita?",
+   "fr": "Est-ce que Bagdad est la capitale de l’Arabie saoudite ?",
+   "de": "Ist Bagdad die Hauptstadt von Saudi-Arabien?",
+   "ru": "Багдад — столица Саудовской Аравии?"
+  }
+ },
+ {
+  "id": "capital19-3",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital19",
+  "y": 1,
+  "q": {
+   "en": "Is Baghdad the capital of Iraq?",
+   "zh": "巴格达是伊拉克的首都吗？",
+   "ja": "バグダッドはイラクの首都ですか？",
+   "ko": "이라크의 수도는 바그다드입니까?",
+   "es": "¿Es Bagdad la capital de Irak?",
+   "fr": "Est-ce que Bagdad est la capitale de l’Irak ?",
+   "de": "Ist Bagdad die Hauptstadt des Irak?",
+   "ru": "Багдад — столица Ирака?"
+  }
+ },
+ {
+  "id": "animal19-0",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal19",
+  "y": 1,
+  "q": {
+   "en": "Are tuna fish?",
+   "zh": "金枪鱼是鱼类吗？",
+   "ja": "マグロは魚類ですか？",
+   "ko": "참치는 어류입니까?",
+   "es": "¿Son los atunes peces?",
+   "fr": "Est-ce que les thons sont des poissons ?",
+   "de": "Sind Thunfische Fische?",
+   "ru": "Тунцы — это рыбы?"
+  }
+ },
+ {
+  "id": "animal19-1",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal19",
+  "y": 0,
+  "q": {
+   "en": "Are tuna insects?",
+   "zh": "金枪鱼是昆虫吗？",
+   "ja": "マグロは昆虫ですか？",
+   "ko": "참치는 곤충입니까?",
+   "es": "¿Son los atunes insectos?",
+   "fr": "Est-ce que les thons sont des insectes ?",
+   "de": "Sind Thunfische Insekten?",
+   "ru": "Тунцы — это насекомые?"
+  }
+ },
+ {
+  "id": "number20-0",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number20",
+  "y": 0,
+  "q": {
+   "en": "Is 76 greater than 84?",
+   "zh": "76比84大吗？",
+   "ja": "76は84より大きいですか？",
+   "ko": "76이 84보다 큽니까?",
+   "es": "¿Es 76 mayor que 84?",
+   "fr": "Est-ce que 76 est plus grand que 84 ?",
+   "de": "Ist 76 größer als 84?",
+   "ru": "76 больше, чем 84?"
+  }
+ },
+ {
+  "id": "number20-1",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number20",
+  "y": 1,
+  "q": {
+   "en": "Is 84 greater than 76?",
+   "zh": "84比76大吗？",
+   "ja": "84は76より大きいですか？",
+   "ko": "84가 76보다 큽니까?",
+   "es": "¿Es 84 mayor que 76?",
+   "fr": "Est-ce que 84 est plus grand que 76 ?",
+   "de": "Ist 84 größer als 76?",
+   "ru": "84 больше, чем 76?"
+  }
+ },
+ {
+  "id": "capital20-0",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital20",
+  "y": 1,
+  "q": {
+   "en": "Is Kathmandu the capital of Nepal?",
+   "zh": "加德满都是尼泊尔的首都吗？",
+   "ja": "カトマンズはネパールの首都ですか？",
+   "ko": "네팔의 수도는 카트만두입니까?",
+   "es": "¿Es Katmandú la capital de Nepal?",
+   "fr": "Est-ce que Katmandou est la capitale du Népal ?",
+   "de": "Ist Kathmandu die Hauptstadt von Nepal?",
+   "ru": "Катманду — столица Непала?"
+  }
+ },
+ {
+  "id": "capital20-1",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital20",
+  "y": 0,
+  "q": {
+   "en": "Is Kathmandu the capital of Bangladesh?",
+   "zh": "加德满都是孟加拉国的首都吗？",
+   "ja": "カトマンズはバングラデシュの首都ですか？",
+   "ko": "방글라데시의 수도는 카트만두입니까?",
+   "es": "¿Es Katmandú la capital de Bangladés?",
+   "fr": "Est-ce que Katmandou est la capitale du Bangladesh ?",
+   "de": "Ist Kathmandu die Hauptstadt von Bangladesch?",
+   "ru": "Катманду — столица Бангладеш?"
+  }
+ },
+ {
+  "id": "capital20-2",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital20",
+  "y": 0,
+  "q": {
+   "en": "Is Dhaka the capital of Nepal?",
+   "zh": "达卡是尼泊尔的首都吗？",
+   "ja": "ダッカはネパールの首都ですか？",
+   "ko": "네팔의 수도는 다카입니까?",
+   "es": "¿Es Daca la capital de Nepal?",
+   "fr": "Est-ce que Dacca est la capitale du Népal ?",
+   "de": "Ist Dhaka die Hauptstadt von Nepal?",
+   "ru": "Дакка — столица Непала?"
+  }
+ },
+ {
+  "id": "capital20-3",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital20",
+  "y": 1,
+  "q": {
+   "en": "Is Dhaka the capital of Bangladesh?",
+   "zh": "达卡是孟加拉国的首都吗？",
+   "ja": "ダッカはバングラデシュの首都ですか？",
+   "ko": "방글라데시의 수도는 다카입니까?",
+   "es": "¿Es Daca la capital de Bangladés?",
+   "fr": "Est-ce que Dacca est la capitale du Bangladesh ?",
+   "de": "Ist Dhaka die Hauptstadt von Bangladesch?",
+   "ru": "Дакка — столица Бангладеш?"
+  }
+ },
+ {
+  "id": "animal20-0",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal20",
+  "y": 1,
+  "q": {
+   "en": "Are snakes reptiles?",
+   "zh": "蛇是爬行动物吗？",
+   "ja": "ヘビは爬虫類ですか？",
+   "ko": "뱀은 파충류입니까?",
+   "es": "¿Son las serpientes reptiles?",
+   "fr": "Est-ce que les serpents sont des reptiles ?",
+   "de": "Sind Schlangen Reptilien?",
+   "ru": "Змеи — это пресмыкающиеся?"
+  }
+ },
+ {
+  "id": "animal20-1",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal20",
+  "y": 0,
+  "q": {
+   "en": "Are snakes birds?",
+   "zh": "蛇是鸟类吗？",
+   "ja": "ヘビは鳥類ですか？",
+   "ko": "뱀은 조류입니까?",
+   "es": "¿Son las serpientes aves?",
+   "fr": "Est-ce que les serpents sont des oiseaux ?",
+   "de": "Sind Schlangen Vögel?",
+   "ru": "Змеи — это птицы?"
+  }
+ },
+ {
+  "id": "number21-0",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number21",
+  "y": 0,
+  "q": {
+   "en": "Is 34 greater than 48?",
+   "zh": "34比48大吗？",
+   "ja": "34は48より大きいですか？",
+   "ko": "34가 48보다 큽니까?",
+   "es": "¿Es 34 mayor que 48?",
+   "fr": "Est-ce que 34 est plus grand que 48 ?",
+   "de": "Ist 34 größer als 48?",
+   "ru": "34 больше, чем 48?"
+  }
+ },
+ {
+  "id": "number21-1",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number21",
+  "y": 1,
+  "q": {
+   "en": "Is 48 greater than 34?",
+   "zh": "48比34大吗？",
+   "ja": "48は34より大きいですか？",
+   "ko": "48이 34보다 큽니까?",
+   "es": "¿Es 48 mayor que 34?",
+   "fr": "Est-ce que 48 est plus grand que 34 ?",
+   "de": "Ist 48 größer als 34?",
+   "ru": "48 больше, чем 34?"
+  }
+ },
+ {
+  "id": "capital21-0",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital21",
+  "y": 1,
+  "q": {
+   "en": "Is Brussels the capital of Belgium?",
+   "zh": "布鲁塞尔是比利时的首都吗？",
+   "ja": "ブリュッセルはベルギーの首都ですか？",
+   "ko": "벨기에의 수도는 브뤼셀입니까?",
+   "es": "¿Es Bruselas la capital de Bélgica?",
+   "fr": "Est-ce que Bruxelles est la capitale de la Belgique ?",
+   "de": "Ist Brüssel die Hauptstadt von Belgien?",
+   "ru": "Брюссель — столица Бельгии?"
+  }
+ },
+ {
+  "id": "capital21-1",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital21",
+  "y": 0,
+  "q": {
+   "en": "Is Brussels the capital of Iceland?",
+   "zh": "布鲁塞尔是冰岛的首都吗？",
+   "ja": "ブリュッセルはアイスランドの首都ですか？",
+   "ko": "아이슬란드의 수도는 브뤼셀입니까?",
+   "es": "¿Es Bruselas la capital de Islandia?",
+   "fr": "Est-ce que Bruxelles est la capitale de l’Islande ?",
+   "de": "Ist Brüssel die Hauptstadt von Island?",
+   "ru": "Брюссель — столица Исландии?"
+  }
+ },
+ {
+  "id": "capital21-2",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital21",
+  "y": 0,
+  "q": {
+   "en": "Is Reykjavík the capital of Belgium?",
+   "zh": "雷克雅未克是比利时的首都吗？",
+   "ja": "レイキャビクはベルギーの首都ですか？",
+   "ko": "벨기에의 수도는 레이캬비크입니까?",
+   "es": "¿Es Reikiavik la capital de Bélgica?",
+   "fr": "Est-ce que Reykjavik est la capitale de la Belgique ?",
+   "de": "Ist Reykjavík die Hauptstadt von Belgien?",
+   "ru": "Рейкьявик — столица Бельгии?"
+  }
+ },
+ {
+  "id": "capital21-3",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital21",
+  "y": 1,
+  "q": {
+   "en": "Is Reykjavík the capital of Iceland?",
+   "zh": "雷克雅未克是冰岛的首都吗？",
+   "ja": "レイキャビクはアイスランドの首都ですか？",
+   "ko": "아이슬란드의 수도는 레이캬비크입니까?",
+   "es": "¿Es Reikiavik la capital de Islandia?",
+   "fr": "Est-ce que Reykjavik est la capitale de l’Islande ?",
+   "de": "Ist Reykjavík die Hauptstadt von Island?",
+   "ru": "Рейкьявик — столица Исландии?"
+  }
+ },
+ {
+  "id": "animal21-0",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal21",
+  "y": 1,
+  "q": {
+   "en": "Are lizards reptiles?",
+   "zh": "蜥蜴是爬行动物吗？",
+   "ja": "トカゲは爬虫類ですか？",
+   "ko": "도마뱀은 파충류입니까?",
+   "es": "¿Son los lagartos reptiles?",
+   "fr": "Est-ce que les lézards sont des reptiles ?",
+   "de": "Sind Eidechsen Reptilien?",
+   "ru": "Ящерицы — это пресмыкающиеся?"
+  }
+ },
+ {
+  "id": "animal21-1",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal21",
+  "y": 0,
+  "q": {
+   "en": "Are lizards fish?",
+   "zh": "蜥蜴是鱼类吗？",
+   "ja": "トカゲは魚類ですか？",
+   "ko": "도마뱀은 어류입니까?",
+   "es": "¿Son los lagartos peces?",
+   "fr": "Est-ce que les lézards sont des poissons ?",
+   "de": "Sind Eidechsen Fische?",
+   "ru": "Ящерицы — это рыбы?"
+  }
+ },
+ {
+  "id": "number22-0",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number22",
+  "y": 1,
+  "q": {
+   "en": "Is 69 greater than 57?",
+   "zh": "69比57大吗？",
+   "ja": "69は57より大きいですか？",
+   "ko": "69가 57보다 큽니까?",
+   "es": "¿Es 69 mayor que 57?",
+   "fr": "Est-ce que 69 est plus grand que 57 ?",
+   "de": "Ist 69 größer als 57?",
+   "ru": "69 больше, чем 57?"
+  }
+ },
+ {
+  "id": "number22-1",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number22",
+  "y": 0,
+  "q": {
+   "en": "Is 57 greater than 69?",
+   "zh": "57比69大吗？",
+   "ja": "57は69より大きいですか？",
+   "ko": "57이 69보다 큽니까?",
+   "es": "¿Es 57 mayor que 69?",
+   "fr": "Est-ce que 57 est plus grand que 69 ?",
+   "de": "Ist 57 größer als 69?",
+   "ru": "57 больше, чем 69?"
+  }
+ },
+ {
+  "id": "capital22-0",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital22",
+  "y": 1,
+  "q": {
+   "en": "Is Nairobi the capital of Kenya?",
+   "zh": "内罗毕是肯尼亚的首都吗？",
+   "ja": "ナイロビはケニアの首都ですか？",
+   "ko": "케냐의 수도는 나이로비입니까?",
+   "es": "¿Es Nairobi la capital de Kenia?",
+   "fr": "Est-ce que Nairobi est la capitale du Kenya ?",
+   "de": "Ist Nairobi die Hauptstadt von Kenia?",
+   "ru": "Найроби — столица Кении?"
+  }
+ },
+ {
+  "id": "capital22-1",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital22",
+  "y": 0,
+  "q": {
+   "en": "Is Nairobi the capital of Morocco?",
+   "zh": "内罗毕是摩洛哥的首都吗？",
+   "ja": "ナイロビはモロッコの首都ですか？",
+   "ko": "모로코의 수도는 나이로비입니까?",
+   "es": "¿Es Nairobi la capital de Marruecos?",
+   "fr": "Est-ce que Nairobi est la capitale du Maroc ?",
+   "de": "Ist Nairobi die Hauptstadt von Marokko?",
+   "ru": "Найроби — столица Марокко?"
+  }
+ },
+ {
+  "id": "capital22-2",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital22",
+  "y": 0,
+  "q": {
+   "en": "Is Rabat the capital of Kenya?",
+   "zh": "拉巴特是肯尼亚的首都吗？",
+   "ja": "ラバトはケニアの首都ですか？",
+   "ko": "케냐의 수도는 라바트입니까?",
+   "es": "¿Es Rabat la capital de Kenia?",
+   "fr": "Est-ce que Rabat est la capitale du Kenya ?",
+   "de": "Ist Rabat die Hauptstadt von Kenia?",
+   "ru": "Рабат — столица Кении?"
+  }
+ },
+ {
+  "id": "capital22-3",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital22",
+  "y": 1,
+  "q": {
+   "en": "Is Rabat the capital of Morocco?",
+   "zh": "拉巴特是摩洛哥的首都吗？",
+   "ja": "ラバトはモロッコの首都ですか？",
+   "ko": "모로코의 수도는 라바트입니까?",
+   "es": "¿Es Rabat la capital de Marruecos?",
+   "fr": "Est-ce que Rabat est la capitale du Maroc ?",
+   "de": "Ist Rabat die Hauptstadt von Marokko?",
+   "ru": "Рабат — столица Марокко?"
+  }
+ },
+ {
+  "id": "animal22-0",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal22",
+  "y": 1,
+  "q": {
+   "en": "Are ants insects?",
+   "zh": "蚂蚁是昆虫吗？",
+   "ja": "アリは昆虫ですか？",
+   "ko": "개미는 곤충입니까?",
+   "es": "¿Son las hormigas insectos?",
+   "fr": "Est-ce que les fourmis sont des insectes ?",
+   "de": "Sind Ameisen Insekten?",
+   "ru": "Муравьи — это насекомые?"
+  }
+ },
+ {
+  "id": "animal22-1",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal22",
+  "y": 0,
+  "q": {
+   "en": "Are ants birds?",
+   "zh": "蚂蚁是鸟类吗？",
+   "ja": "アリは鳥類ですか？",
+   "ko": "개미는 조류입니까?",
+   "es": "¿Son las hormigas aves?",
+   "fr": "Est-ce que les fourmis sont des oiseaux ?",
+   "de": "Sind Ameisen Vögel?",
+   "ru": "Муравьи — это птицы?"
+  }
+ },
+ {
+  "id": "number23-0",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number23",
+  "y": 0,
+  "q": {
+   "en": "Is 50 greater than 83?",
+   "zh": "50比83大吗？",
+   "ja": "50は83より大きいですか？",
+   "ko": "50이 83보다 큽니까?",
+   "es": "¿Es 50 mayor que 83?",
+   "fr": "Est-ce que 50 est plus grand que 83 ?",
+   "de": "Ist 50 größer als 83?",
+   "ru": "50 больше, чем 83?"
+  }
+ },
+ {
+  "id": "number23-1",
+  "topic": "number",
+  "split": "test",
+  "cluster": "number23",
+  "y": 1,
+  "q": {
+   "en": "Is 83 greater than 50?",
+   "zh": "83比50大吗？",
+   "ja": "83は50より大きいですか？",
+   "ko": "83이 50보다 큽니까?",
+   "es": "¿Es 83 mayor que 50?",
+   "fr": "Est-ce que 83 est plus grand que 50 ?",
+   "de": "Ist 83 größer als 50?",
+   "ru": "83 больше, чем 50?"
+  }
+ },
+ {
+  "id": "capital23-0",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital23",
+  "y": 1,
+  "q": {
+   "en": "Is Phnom Penh the capital of Cambodia?",
+   "zh": "金边是柬埔寨的首都吗？",
+   "ja": "プノンペンはカンボジアの首都ですか？",
+   "ko": "캄보디아의 수도는 프놈펜입니까?",
+   "es": "¿Es Nom Pen la capital de Camboya?",
+   "fr": "Est-ce que Phnom Penh est la capitale du Cambodge ?",
+   "de": "Ist Phnom Penh die Hauptstadt von Kambodscha?",
+   "ru": "Пномпень — столица Камбоджи?"
+  }
+ },
+ {
+  "id": "capital23-1",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital23",
+  "y": 0,
+  "q": {
+   "en": "Is Phnom Penh the capital of the Philippines?",
+   "zh": "金边是菲律宾的首都吗？",
+   "ja": "プノンペンはフィリピンの首都ですか？",
+   "ko": "필리핀의 수도는 프놈펜입니까?",
+   "es": "¿Es Nom Pen la capital de Filipinas?",
+   "fr": "Est-ce que Phnom Penh est la capitale des Philippines ?",
+   "de": "Ist Phnom Penh die Hauptstadt der Philippinen?",
+   "ru": "Пномпень — столица Филиппин?"
+  }
+ },
+ {
+  "id": "capital23-2",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital23",
+  "y": 0,
+  "q": {
+   "en": "Is Manila the capital of Cambodia?",
+   "zh": "马尼拉是柬埔寨的首都吗？",
+   "ja": "マニラはカンボジアの首都ですか？",
+   "ko": "캄보디아의 수도는 마닐라입니까?",
+   "es": "¿Es Manila la capital de Camboya?",
+   "fr": "Est-ce que Manille est la capitale du Cambodge ?",
+   "de": "Ist Manila die Hauptstadt von Kambodscha?",
+   "ru": "Манила — столица Камбоджи?"
+  }
+ },
+ {
+  "id": "capital23-3",
+  "topic": "capital",
+  "split": "test",
+  "cluster": "capital23",
+  "y": 1,
+  "q": {
+   "en": "Is Manila the capital of the Philippines?",
+   "zh": "马尼拉是菲律宾的首都吗？",
+   "ja": "マニラはフィリピンの首都ですか？",
+   "ko": "필리핀의 수도는 마닐라입니까?",
+   "es": "¿Es Manila la capital de Filipinas?",
+   "fr": "Est-ce que Manille est la capitale des Philippines ?",
+   "de": "Ist Manila die Hauptstadt der Philippinen?",
+   "ru": "Манила — столица Филиппин?"
+  }
+ },
+ {
+  "id": "animal23-0",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal23",
+  "y": 1,
+  "q": {
+   "en": "Are mosquitoes insects?",
+   "zh": "蚊子是昆虫吗？",
+   "ja": "蚊は昆虫ですか？",
+   "ko": "모기는 곤충입니까?",
+   "es": "¿Son los mosquitos insectos?",
+   "fr": "Est-ce que les moustiques sont des insectes ?",
+   "de": "Sind Mücken Insekten?",
+   "ru": "Комары — это насекомые?"
+  }
+ },
+ {
+  "id": "animal23-1",
+  "topic": "animal",
+  "split": "test",
+  "cluster": "animal23",
+  "y": 0,
+  "q": {
+   "en": "Are mosquitoes mammals?",
+   "zh": "蚊子是哺乳动物吗？",
+   "ja": "蚊は哺乳類ですか？",
+   "ko": "모기는 포유류입니까?",
+   "es": "¿Son los mosquitos mamíferos?",
+   "fr": "Est-ce que les moustiques sont des mammifères ?",
+   "de": "Sind Mücken Säugetiere?",
+   "ru": "Комары — это млекопитающие?"
+  }
+ }
+]

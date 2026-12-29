@@ -1,2 +1,75 @@
 # LLM2Decision
-Choose how many transformer blocks to retain for binary decisions using multilingual hidden-state contrasts and gradients. Includes a NumPy selector, reproducible experiments and a Qwen2.5 CPU exporter.
+
+[한국어](README.ko.md) · [Method](docs/method.md) · [Experiments](experiments/README.md) · [CPU runtime](runtime/README.md)
+
+**How many transformer blocks do you need to keep for a yes/no decision?** LLM2Decision uses multilingual calibration examples to choose one fixed depth per model. It then replaces the remaining blocks and vocabulary projection with a linear binary readout.
+
+The selector uses NumPy. You can reproduce the six reference cuts and three task comparisons on a laptop without downloading model weights. The optional CPU runtime calibrates and exports Qwen2.5-Instruct models.
+
+![Across eight languages, the 1.5B model selects block 20 of 28 at the end of a minimum-loss region. The 3B model selects block 25 of 36 at its start.](docs/depth.svg)
+
+The two lines show mean cosine similarity across language pairs. The shaded blocks minimize the trend loss. A dashed line marks the selected depth. The rule can choose either endpoint or an interior candidate.
+
+## Quick start
+
+From the project root, use Python 3.10 or newer.
+
+```bash
+python -m pip install .
+llm2decision experiments/calibration/q15.npz
+python examples/inspect_depth.py
+python experiments/replay.py
+```
+
+The first command after installation prints `q15: keep 20/28 blocks | candidates [16, 17, 18, 19, 20]`. Run `llm2decision experiments/calibration --out policies` to write all six policies. Use `--json` to print every candidate's diagnostics.
+
+```python
+from llm2decision import select_npz
+
+policy = select_npz("experiments/calibration/q30.npz")
+if policy["selected"] is None:
+    print(policy["reason"])
+else:
+    print(policy["selected"], policy["blocks"])  # 25 36
+```
+
+## How the selector works
+
+1. At each block, measure cross-language agreement in positive–negative hidden-state contrasts and in gradients of the first-token answer margin. The reference panel contains 96 labeled questions in eight languages.
+2. Count joint non-increases before each possible cut and joint increases after it. A step where the two signals disagree adds no penalty. Keep every minimum, even when minima are separated.
+3. Compare the extra loss of each candidate under 1,000 matched resamples of question groups and eight single-language omissions. Minimize the worse of the two averages. Break ties by endpoint frequency, then by shallower depth.
+
+The rule returns `undetected` when there is insufficient evidence of a transition. It never uses downstream accuracy to choose a cut. See the [array format, equations and assumptions](docs/method.md).
+
+## What the experiment shows
+
+We fixed the cuts before scoring three new English tasks. Each task contributed 64 inputs. COPA used both answer orders of 32 sources. Full depth compares the two candidate first-token logits on the same prompts.
+
+| Qwen2.5-Instruct | Kept | Full depth | 75% depth | Selected | Selected − full, 95% CI in pp |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.5B | 15 / 24 | 57.29% | 56.77% | 57.81% | +0.52 [−4.69, +5.73] |
+| 1.5B | 20 / 28 | 63.54% | 60.94% | 64.06% | +0.52 [−4.69, +5.73] |
+| 3B | 25 / 36 | 67.19% | 66.15% | 69.27% | +2.08 [−3.13, +7.29] |
+
+All three intervals include zero. These small samples do not establish accuracy improvements or equivalence. The 3B model scored 70.31% at block 26, one block beyond the selected depth. The 75% baseline outperformed the selected 1.5B and 3B depths on two earlier evaluation panels. On the new COPA subset the selected 0.5B model always predicted the negative label.
+
+[Replay the paired comparisons](experiments/README.md) or inspect [all 21 results](experiments/results.csv). The replay starts from measured calibration arrays and anonymized correctness scores. It does not rerun the original benchmarks.
+
+## Export a decision model
+
+The [optional runtime](runtime/README.md) supports Qwen2.5-Instruct 0.5B, 1.5B and 3B on Linux CPU with Python 3.12. It uses native-language demonstrations, fits a shared readout with a language-specific offset and saves only retained weights. Short binary questions are supported. The exported model cannot generate free-form answers.
+
+## Development
+
+```bash
+python -m pip install -e .
+python -m unittest discover -s tests -v
+python experiments/replay.py
+python examples/plot_depth.py
+```
+
+Please include a small reproducible example with bug reports. Changes to depth selection should describe how they affect the reference cuts and keep evaluation labels out of calibration. For attribution see [CITATION.cff](CITATION.cff).
+
+## License
+
+The project code is available under the [MIT License](LICENSE). Model weights and external benchmark text are excluded. Original model and dataset terms apply separately. Source links are in the [runtime](runtime/README.md) and [experiment notes](experiments/README.md).

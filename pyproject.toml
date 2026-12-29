@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm2decision"
+version = "0.1.0"
+description = "Select transformer depth from multilingual contrast and gradient similarities."
+readme = "README.md"
+authors = [{name = "K0ykwon"}]
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+keywords = ["multilingual", "transformers", "decision-models", "layer-selection"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.scripts]
+llm2decision = "llm2decision.cli:main"
+
+[project.urls]
+Repository = "https://github.com/K0ykwon/LLM2Decision"
+Issues = "https://github.com/K0ykwon/LLM2Decision/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+llm2decision = ["py.typed"]

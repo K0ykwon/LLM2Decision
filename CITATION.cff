@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the software version and the original models and datasets used in your experiment."
+title: "LLM2Decision"
+version: 0.1.0
+type: software
+authors:
+  - name: "K0ykwon"
+repository-code: "https://github.com/K0ykwon/LLM2Decision"
+license: MIT
