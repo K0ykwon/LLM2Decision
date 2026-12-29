@@ -47,3 +47,18 @@ python -m unittest discover -s tests -p 'test_streaming.py' -v
 ```
 
 The suite checks resident and streamed hidden states and gradients, ordered question partitions, a nested OPT decoder and the reference block replay against direct Qwen2 autograd. CUDA tests run automatically on compatible systems. CPU tests cover the algorithm and serialization. They do not measure CUDA memory or throughput.
+
+## Measure calibration
+
+Run each mode in a fresh process using the same checkpoint, dtype, devices and batch size. These commands read a local safetensors checkpoint and write one JSON record per run.
+
+```bash
+python examples/benchmark_calibration.py ./checkpoint --device cpu --dtype float32 > cpu.json
+python examples/benchmark_calibration.py ./checkpoint --device cuda:0 --batch-size 4 > resident.json
+python examples/benchmark_calibration.py ./checkpoint --device cuda:0 --batch-size 4 --stream > streamed.json
+python examples/benchmark_calibration.py ./checkpoint --device cuda:0,cuda:1 --batch-size 4 --stream > two-gpus.json
+```
+
+A Hub ID and `--revision` also work. Use `--local-files-only` to prevent downloads. The script always benchmarks the general Transformers implementation, including for Qwen. Timing starts with the model and tokenizer loaded on CPU. It includes prompt encoding, device transfers, forward and backward passes, readout fitting and depth selection. Every requested GPU is synchronized at both timing boundaries. Downloads, checkpoint loading, export and inference are excluded.
+
+`gpu_peak_allocated_bytes` reports PyTorch's peak live tensor allocation per CUDA device during calibration. The CPU record has an empty map. Driver overhead and unused allocator reservations are outside this metric. Check `status` and `depth` alongside elapsed time. When selection abstains, the record includes a null depth and the reason.

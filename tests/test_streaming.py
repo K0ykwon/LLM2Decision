@@ -127,6 +127,43 @@ class StreamingTests(unittest.TestCase):
         self.assertTrue(self.model.training)
         self.assertEqual(self.model.config.num_hidden_layers, 3)
 
+    def test_calibration_cli_reports_cpu_measurements(self):
+        import io
+        import runpy
+        from contextlib import redirect_stdout
+
+        from llm2decision._runtime.panel import DEMO
+        from tokenizers import Tokenizer, models, pre_tokenizers
+        from transformers import PreTrainedTokenizerFast
+
+        labels = {label.strip() for row in DEMO.values() for label in row[:2]}
+        words = ["[UNK]", *sorted(labels), *map(str, range(12))]
+        vocab = dict(zip(words, range(len(words)), strict=True))
+        self.assertLessEqual(len(vocab), self.model.config.vocab_size)
+        inner = Tokenizer(models.WordLevel(vocab, unk_token="[UNK]"))
+        inner.pre_tokenizer = pre_tokenizers.Whitespace()
+        tokenizer = PreTrainedTokenizerFast(tokenizer_object=inner, unk_token="[UNK]")
+        script = (
+            Path(__file__).resolve().parents[1]
+            / "examples"
+            / "benchmark_calibration.py"
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            self.model.save_pretrained(directory, safe_serialization=True)
+            tokenizer.save_pretrained(directory)
+            args = [str(script), directory, "--local-files-only", "--stream"]
+            buf = io.StringIO()
+            with patch("sys.argv", args), redirect_stdout(buf):
+                runpy.run_path(str(script), run_name="__main__")
+            output = json.loads(buf.getvalue())
+        self.assertEqual(output["mode"], "stream")
+        self.assertEqual(output["devices"], ["cpu"])
+        self.assertEqual(output["examples"], 768)
+        self.assertEqual(output["blocks"], 3)
+        self.assertIn(output["status"], ("selected", "undetected"))
+        self.assertEqual(output["gpu_peak_allocated_bytes"], {})
+        self.assertGreater(output["calibration_seconds"], 0)
+
     def test_ordered_partitions(self):
         from llm2decision.streaming import _devices, _partitions
 
